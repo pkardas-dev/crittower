@@ -57,3 +57,4 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Przedmioty to słowniki w profilu** (baza, rzadkość, poziom, afiksy, zestaw, unikat), dane w `data/meta/items.tres`. Afiksy mogą dodawać efekty kart (np. podpalenie), sumowane z kartami.
 - **2026-12-14 — Odblokowania jak w spec:** ekwipunek i bestiariusz od razu, kuźnia od poz. 3, talenty od poz. 5. Krzywa XP ustawiona tak, że poziom 5 przychodzi po ok. 8–10 słabych runach; do tego czasu odłamki dusz się zbierają. Liczby w `data/meta/meta.tres`.
 - **2026-12-14 — Klejnoty (gems)** są w profilu, ale jeszcze nic nie kosztują; sklep i monetyzacja w późniejszych etapach.
+- **2026-12-14 — Kolce ranią tylko stojącego na nich bohatera** (na ziemi, nie lecącego w górę, stopy przy podstawie kolców). Wcześniej raniło każde nachodzenie na siebie, także przy skoku od dołu przez platformę.

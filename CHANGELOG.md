@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1] — 2026-12-14 — Poprawka po teście Pawła
+### Zmieniono
+- Kolce ranią dopiero przy lądowaniu na nich lub staniu na nich. Przeskakiwanie przez platformę z kolcami od dołu i przelatywanie obok nich jest bezpieczne (test `test_spikes`).
+
 ## [0.4.0] — 2026-12-14 — Etapy 3 i 4: buildy i progresja meta
 ### Dodano (Etap 3: głębia buildów)
 - Trzy klasy do wyboru przed runem: **Knight** (miecz, +20% HP, odporność na odrzut, ULT Whirlwind), **Ranger** (strzały z namierzaniem, +15% szansy na krytyka, ULT Arrow Rain), **Mage** (kule z wybuchem, każdy pocisk ma losowy żywioł, ULT Meteor).

@@ -1,7 +1,7 @@
 # Status projektu
 
-**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem, czekają na ocenę Pawła)
-**Wersja:** 0.4.0
+**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem; Paweł: „reszta działa”, poprawione kolce; otwarte: dźwięk i grafika)
+**Wersja:** 0.4.1
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
 
 ## Etap 3 — kryteria
@@ -26,7 +26,7 @@
 | 10 przegranych runów wyraźnie wzmacnia postać | ✅ symulacja: DPS +72%, HP +69% |
 | Migracja zapisu ze starszej wersji (test) | ✅ |
 | Ekran ekwipunku czytelny na małym telefonie | ✅ test szerokości; ⏳ ocena Pawła na telefonie |
-| Testy GUT | ✅ 91/91, bez ostrzeżeń GDScript |
+| Testy GUT | ✅ 93/93, bez ostrzeżeń GDScript |
 
 ## Etap 2
 Zaakceptowany 2026-12-14.
