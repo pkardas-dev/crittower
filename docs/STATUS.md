@@ -1,8 +1,14 @@
 # Status projektu
 
-**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem; Paweł: „reszta działa”, poprawione kolce; mini-etap dźwięku zrobiony, czeka na odsłuch; próbka grafiki czeka na wybór stylu A/B)
+**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem; Paweł: „reszta działa”, poprawione kolce; dźwięki zaakceptowane 2026-12-14; wybór stylu grafiki A/B otwarty)
 **Wersja:** 0.4.2
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
+
+## Przerwa 2026-12-14 — gdzie wznowić
+Paweł zakończył pracę na dziś (wracamy jutro).
+- Dźwięki (0.4.2): zaakceptowane („dźwięki są spoko”).
+- Styl grafiki: Paweł nie zauważył różnicy między A i B. Jutro pokazać próbkę bezpośrednio w grze: `res://scenes/dev/art_sample.tscn` z `-- --style=a` i `-- --style=b` (albo plik porównania z wątku) i poprosić o wybór. Rekomendacja: A.
+- Potem: przerobienie postaci i pięter w wybranym stylu, następnie Etap 5.
 
 ## Etap 3 — kryteria
 | Kryterium | Stan |
