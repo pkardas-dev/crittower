@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/sound_bank.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sounds = {
+"swing": {"files": ["res://assets/audio/sfx/swing_1.ogg", "res://assets/audio/sfx/swing_2.ogg", "res://assets/audio/sfx/swing_3.ogg"], "volume_db": -4.0, "layers": []},
+"hit": {"files": ["res://assets/audio/sfx/hit_1.ogg", "res://assets/audio/sfx/hit_2.ogg", "res://assets/audio/sfx/hit_3.ogg", "res://assets/audio/sfx/hit_4.ogg", "res://assets/audio/sfx/hit_5.ogg"], "volume_db": -2.0, "layers": []},
+"crit_ring": {"files": ["res://assets/audio/sfx/crit_ring_1.ogg", "res://assets/audio/sfx/crit_ring_2.ogg", "res://assets/audio/sfx/crit_ring_3.ogg"], "volume_db": -3.0, "layers": []},
+"crit": {"files": ["res://assets/audio/sfx/crit_1.ogg", "res://assets/audio/sfx/crit_2.ogg", "res://assets/audio/sfx/crit_3.ogg"], "volume_db": 0.0, "layers": ["crit_ring"]},
+"mega_bell": {"files": ["res://assets/audio/sfx/mega_bell_1.ogg", "res://assets/audio/sfx/mega_bell_2.ogg"], "volume_db": -4.0, "layers": []},
+"mega": {"files": ["res://assets/audio/sfx/mega_1.ogg", "res://assets/audio/sfx/mega_2.ogg"], "volume_db": 1.0, "layers": ["crit_ring", "mega_bell"]},
+"ultra_gong": {"files": ["res://assets/audio/sfx/ultra_gong_1.ogg"], "volume_db": -3.0, "layers": []},
+"ultra": {"files": ["res://assets/audio/sfx/ultra_1.ogg", "res://assets/audio/sfx/ultra_2.ogg"], "volume_db": 2.0, "layers": ["crit_ring", "ultra_gong"]},
+"godlike_gong": {"files": ["res://assets/audio/sfx/godlike_gong_1.ogg"], "volume_db": 0.0, "layers": []},
+"godlike": {"files": ["res://assets/audio/sfx/godlike_1.ogg"], "volume_db": 3.0, "layers": ["godlike_gong", "ultra"]},
+"overkill": {"files": ["res://assets/audio/sfx/overkill_1.ogg"], "volume_db": 0.0, "layers": []},
+"coin": {"files": ["res://assets/audio/sfx/coin_1.ogg", "res://assets/audio/sfx/coin_2.ogg", "res://assets/audio/sfx/coin_3.ogg", "res://assets/audio/sfx/coin_4.ogg"], "volume_db": -6.0, "layers": []},
+"jump": {"files": ["res://assets/audio/sfx/jump_1.ogg", "res://assets/audio/sfx/jump_2.ogg", "res://assets/audio/sfx/jump_3.ogg"], "volume_db": -4.0, "layers": []},
+"hurt": {"files": ["res://assets/audio/sfx/hurt_1.ogg", "res://assets/audio/sfx/hurt_2.ogg", "res://assets/audio/sfx/hurt_3.ogg"], "volume_db": 0.0, "layers": []},
+"enemy_die": {"files": ["res://assets/audio/sfx/enemy_die_1.ogg", "res://assets/audio/sfx/enemy_die_2.ogg", "res://assets/audio/sfx/enemy_die_3.ogg", "res://assets/audio/sfx/enemy_die_4.ogg", "res://assets/audio/sfx/enemy_die_5.ogg"], "volume_db": -3.0, "layers": []},
+"shoot": {"files": ["res://assets/audio/sfx/shoot_1.ogg", "res://assets/audio/sfx/shoot_2.ogg"], "volume_db": -3.0, "layers": []},
+"shoot_orb": {"files": ["res://assets/audio/sfx/shoot_orb_1.ogg", "res://assets/audio/sfx/shoot_orb_2.ogg", "res://assets/audio/sfx/shoot_orb_3.ogg"], "volume_db": -5.0, "layers": []},
+"boom": {"files": ["res://assets/audio/sfx/boom_1.ogg"], "volume_db": 0.0, "layers": []},
+"roar": {"files": ["res://assets/audio/sfx/roar_1.ogg", "res://assets/audio/sfx/roar_2.ogg", "res://assets/audio/sfx/roar_3.ogg"], "volume_db": 2.0, "layers": []},
+"card_flip": {"files": ["res://assets/audio/sfx/card_flip_1.ogg", "res://assets/audio/sfx/card_flip_2.ogg", "res://assets/audio/sfx/card_flip_3.ogg"], "volume_db": -2.0, "layers": []},
+"pick": {"files": ["res://assets/audio/sfx/pick_1.ogg", "res://assets/audio/sfx/pick_2.ogg"], "volume_db": -2.0, "layers": []},
+"legendary": {"files": ["res://assets/audio/sfx/legendary_1.ogg"], "volume_db": -2.0, "layers": []},
+"portal": {"files": ["res://assets/audio/sfx/portal_1.ogg", "res://assets/audio/sfx/portal_2.ogg"], "volume_db": -2.0, "layers": []},
+"victory": {"files": ["res://assets/audio/sfx/victory_1.ogg"], "volume_db": -2.0, "layers": []},
+"defeat": {"files": ["res://assets/audio/sfx/defeat_1.ogg"], "volume_db": -2.0, "layers": []},
+"click": {"files": ["res://assets/audio/sfx/click_1.ogg", "res://assets/audio/sfx/click_2.ogg"], "volume_db": -6.0, "layers": []}
+}
+music = {
+"goblin_caves": {"file": "res://assets/audio/music/goblin_caves.ogg", "volume_db": -8.0},
+"boss": {"file": "res://assets/audio/music/boss.mp3", "volume_db": -9.0}
+}

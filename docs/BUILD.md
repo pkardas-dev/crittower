@@ -67,7 +67,7 @@ Obóz z przykładowym, bogatym profilem (tylko w pamięci, nic nie zapisuje) i o
 ```powershell
 & "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . -- --dev-rich --dev-panel=inventory
 ```
-Ekrany: `classes`, `talents`, `inventory`, `forge`, `bestiary`, `evolutions`.
+Ekrany: `sounds` (test dźwięków), `classes`, `talents`, `inventory`, `forge`, `bestiary`, `evolutions`.
 
 W grze przycisk **DEBUG** ma też: następne piętro, piętro 5 / 10, losowa karta, God build, pełny ULT. W Obozie (debug) jest przycisk „+waluty, +XP”.
 
@@ -81,3 +81,9 @@ Albo w edytorze: dolny panel **GUT** → *Run All*.
 ## 5. CI (GitHub Actions)
 
 Plik `.github/workflows/ci.yml`: przy każdym pushu na `main` i przy PR pobiera Godota 4.8, uruchamia testy GUT i eksportuje debug APK. Gotowy APK pobierzesz z zakładki **Actions → ostatni przebieg → Artifacts → crit-tower-debug-apk**. Klucz debug w CI jest generowany jednorazowo w każdym przebiegu; klucze release (Etap 9) będą wyłącznie w sekretach GitHub, nigdy w repozytorium.
+
+## Próbka stylu graficznego
+```powershell
+& "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . res://scenes/dev/art_sample.tscn -- --style=a
+```
+`--style=b` pokazuje wersję z paczek Kenney.

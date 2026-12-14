@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.2] — 2026-12-14 — Mini-etap: dźwięk i próbka grafiki
+### Dodano
+- Nagrane dźwięki CC0 zamiast generowanych (cięcie, trafienia, monety, skok, obrażenia, śmierć goblinów, strzały, czary, wybuchy, ryk bossa, karty, kliknięcia, zwycięstwo i porażka). Każdy dźwięk ma kilka wariantów losowanych przy odtwarzaniu.
+- Warstwowy dźwięk krytyka: CRIT = uderzenie + metaliczny dźwięk, MEGA dokłada dzwon, ULTRA kruszenie skały i gong, GODLIKE wybuch, gong i wszystko pod spodem.
+- Muzyka: zapętlony motyw jaskini w Obozie i na piętrach, motyw walki na piętrach z bossem i mini-bossem; płynne przejścia między utworami.
+- Kliknięcie przy każdym przycisku.
+- Debug: ekran „test dźwięków” w Obozie (każdy dźwięk i utwór do odsłuchania).
+- Próbka stylu graficznego: to samo piętro z Knightem i goblinami w dwóch stylach (`scenes/dev/art_sample.tscn`).
+- `docs/CREDITS.md` ze spisem paczek i licencji.
+
 ## [0.4.1] — 2026-12-14 — Poprawka po teście Pawła
 ### Zmieniono
 - Kolce ranią dopiero przy lądowaniu na nich lub staniu na nich. Przeskakiwanie przez platformę z kolcami od dołu i przelatywanie obok nich jest bezpieczne (test `test_spikes`).

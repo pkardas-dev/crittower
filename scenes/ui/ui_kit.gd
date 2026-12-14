@@ -27,6 +27,7 @@ static func button(text: String, size: Vector2, font_size: int = 44, color: Colo
 	b.text = text
 	b.custom_minimum_size = size
 	b.focus_mode = Control.FOCUS_NONE
+	b.button_down.connect(func() -> void: AudioManager.play(&"click"))
 	b.add_theme_font_size_override(&"font_size", font_size)
 	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
 		var sb := StyleBoxFlat.new()

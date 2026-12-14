@@ -1,7 +1,7 @@
 # Status projektu
 
-**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem; Paweł: „reszta działa”, poprawione kolce; otwarte: dźwięk i grafika)
-**Wersja:** 0.4.1
+**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem; Paweł: „reszta działa”, poprawione kolce; mini-etap dźwięku zrobiony, czeka na odsłuch; próbka grafiki czeka na wybór stylu A/B)
+**Wersja:** 0.4.2
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
 
 ## Etap 3 — kryteria

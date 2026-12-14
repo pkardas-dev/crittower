@@ -337,7 +337,7 @@ func _volley(target: Enemy) -> void:
 		shots.fire(kind, origin, Vector2(cos(a), sin(a)) * class_data.projectile_speed, 1.0, element,
 			int(stats.get_value(Stats.PIERCE)), int(sp(&"ricochet")), int(sp(&"splitter")),
 			class_data.projectile_aoe * stats.get_value(Stats.AREA), class_data.projectile_radius)
-	AudioManager.play(&"shoot", 1.3 if kind == PlayerProjectiles.Kind.ARROW else 0.8)
+	AudioManager.play(&"shoot" if kind == PlayerProjectiles.Kind.ARROW else &"shoot_orb")
 
 
 func _pay_blood_pact() -> void:

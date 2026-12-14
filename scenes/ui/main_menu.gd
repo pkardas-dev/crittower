@@ -12,6 +12,7 @@ var _panel: CampPanel
 
 func _ready() -> void:
 	GameState.mode = GameState.Mode.MENU
+	AudioManager.play_music(StringName(GameState.biome.music_hint))
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -97,6 +98,9 @@ func _build_hub() -> void:
 			GameState.save_profile()
 			_build_hub())
 		grid.add_child(rich)
+		var sounds := UiKit.button("Debug: test dźwięków", Vector2(470, 120), 30, Color(0.35, 0.3, 0.4))
+		sounds.pressed.connect(func() -> void: _open_panel("sounds"))
+		grid.add_child(sounds)
 	box.add_child(UiKit.label("Runy: %d   ·   Zwycięstwa: %d   ·   Najwyżej: piętro %d" % [p.runs, p.wins, p.best_floor], 30, Color(0.75, 0.75, 0.8), 4))
 	var ver := UiKit.label("v" + str(ProjectSettings.get_setting("application/config/version", "")), 30, Color(1, 1, 1, 0.5), 4)
 	ver.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
@@ -150,6 +154,8 @@ func _open_panel(id: String) -> void:
 			_panel = BestiaryPanel.new()
 		"evolutions":
 			_panel = EvolutionBookPanel.new()
+		"sounds":
+			_panel = SoundTestPanel.new()
 		_:
 			return
 	_hub.visible = false

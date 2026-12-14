@@ -8,6 +8,7 @@ var shake_intensity: float = 1.0
 var number_density: NumberDensity = NumberDensity.FULL
 var vibration_enabled: bool = true
 var sfx_volume_db: float = 0.0
+var music_volume_db: float = 0.0
 
 
 func vibrate(duration_ms: int) -> void:

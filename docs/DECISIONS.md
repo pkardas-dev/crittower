@@ -58,3 +58,9 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Odblokowania jak w spec:** ekwipunek i bestiariusz od razu, kuźnia od poz. 3, talenty od poz. 5. Krzywa XP ustawiona tak, że poziom 5 przychodzi po ok. 8–10 słabych runach; do tego czasu odłamki dusz się zbierają. Liczby w `data/meta/meta.tres`.
 - **2026-12-14 — Klejnoty (gems)** są w profilu, ale jeszcze nic nie kosztują; sklep i monetyzacja w późniejszych etapach.
 - **2026-12-14 — Kolce ranią tylko stojącego na nich bohatera** (na ziemi, nie lecącego w górę, stopy przy podstawie kolców). Wcześniej raniło każde nachodzenie na siebie, także przy skoku od dołu przez platformę.
+
+## Mini-etap: dźwięk i grafika
+
+- **2026-12-14 — Dźwięki nagrane z paczek CC0** (Kenney i rubberduck z OpenGameArt) zamiast generowanych; generowane zostają jako zapas dla brakujących (np. zapowiedź ataku). Mapowanie id → pliki, głośność i warstwy w `data/audio/sound_bank.tres` (generowane przez `tools/datagen/gen_audio.py`). Paczki pobrane z OpenGameArt, bo strona Kenney nie pozwala pobierać skryptem.
+- **2026-12-14 — Muzyka:** motyw jaskini (beardalaxy, CC0) i motyw walki z bossem (cynicmusic, CC0, mp3 3 MB zamiast 21 MB wav).
+- **2026-12-14 — Styl graficzny do wyboru przez Pawła:** A — własne kształty jako gruby komiks (spec: kontury, nasycone kolory), B — paczki Kenney (płaskie, bez konturów, brak rycerza i goblinów w paczkach: zastępczo poszukiwacz przygód i zombie).

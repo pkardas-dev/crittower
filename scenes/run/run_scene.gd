@@ -160,6 +160,7 @@ func load_floor(floor_number: int) -> void:
 		var mult: float = hp_mult * (cfg.elite_hp_multiplier if not mods.is_empty() else 1.0)
 		_spawn_enemy(spawn["data"] as EnemyData, spawn["pos"] as Vector2, mult, dmg_mult, false, mods)
 
+	AudioManager.play_music(&"boss" if layout.boss else StringName(biome.music_hint))
 	if layout.boss:
 		var mult: float = GameState.config.boss_hp_multiplier if layout.is_boss_floor else GameState.config.miniboss_hp_multiplier
 		_boss = BossEnemy.new()
@@ -389,6 +390,7 @@ func _on_player_died() -> void:
 
 
 func _finish(victory: bool) -> void:
+	AudioManager.stop_music()
 	if _ending:
 		return
 	_ending = true
