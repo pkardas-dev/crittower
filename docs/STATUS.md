@@ -12,7 +12,7 @@
 | Preset eksportu Android (debug) | ✅ APK zbudowany lokalnie |
 | `docs/BUILD.md` | ✅ |
 | GUT skonfigurowany, testy przechodzą | ✅ 6/6 |
-| CI buduje APK | ⏳ workflow gotowy, czeka na repozytorium GitHub |
+| CI buduje APK | ✅ zielone (GitHub Actions, artefakt crit-tower-debug-apk) |
 | APK działa na telefonie w pionie | ⏳ do sprawdzenia przez Pawła |
 
 ## Następny krok
