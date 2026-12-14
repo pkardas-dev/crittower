@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# Build output
+/build/
+# Signing keys and secrets must never be committed
+*.keystore
+*.jks
+export_credentials.cfg
