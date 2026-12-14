@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] — 2026-12-14 — Strojenie po ocenie Pawła
+### Zmieniono
+- Szybszy ruch Knighta (620 → 820) i szybsze przyspieszenie.
+- Wyższy skok (1750 → 1900) i wyższy minimalny skok przy krótkim tapnięciu (62% → 80%): każde tapnięcie sięga platformy piętro wyżej (~275 px, pełny skok ~430 px).
+
 ## [0.1.0] — 2026-12-14 — Etap 1: Rdzeń „feel"
 ### Dodano
 - Knight: ruch (pływający poziomy joystick w dolnych 65% ekranu), skok tapnięciem (także drugim palcem), coyote time, jump buffer, zmienna wysokość skoku, auto-atak mieczem przy bezruchu.

@@ -27,3 +27,4 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Gracz i wrogowie nie zderzają się fizycznie** (przenikają się); obrażenia kontaktowe liczone z nakładania prostokątów.
 - **2026-12-14 — Dodatkowy autoload niepotrzebny:** stan sesji i uchwyty do danych trzyma `GameState` (`config`, `crit`, `feel`, `controls`, `run_rng`, `fx_rng`).
 - **2026-12-14 — CI: ostrzeżenia GDScript jako błędy** (`tools/strict_warnings.cfg` kopiowany do `override.cfg` tylko w CI).
+- **2026-12-14 — Strojenie po teście Pawła:** ruch 820, skok 1900, min. siła skoku 0,8. Zasada projektowania pięter: odstęp pionowy między platformami ≤ 250 px, żeby nawet najkrótszy tap dawał wejście piętro wyżej.

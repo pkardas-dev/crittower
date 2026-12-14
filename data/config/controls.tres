@@ -12,5 +12,5 @@ move_zone_ratio = 0.65
 coyote_time = 0.1
 jump_buffer_time = 0.12
 still_time_for_attack = 0.08
-min_jump_strength = 0.62
+min_jump_strength = 0.8
 jump_cut_multiplier = 0.45

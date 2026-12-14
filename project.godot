@@ -12,7 +12,7 @@ config_version=5
 
 config/name="CRIT TOWER"
 config/description="Climb. Crit. Repeat."
-config/version="0.1.0"
+config/version="0.1.1"
 run/main_scene="res://scenes/rooms/test_room.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.11, 0.09, 0.16, 1)
