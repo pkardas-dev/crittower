@@ -37,6 +37,19 @@ Bez kabla: skopiuj `build\crit-tower-debug.apk` na telefon (Dysk Google, e-mail 
 
 > Uwaga: APK z CI jest podpisany innym kluczem debug niż APK z Twojego komputera. Przy przejściu z jednego na drugi trzeba najpierw odinstalować grę z telefonu.
 
+## 3a. Emulator z Android Studio (bez telefonu)
+
+Emulator na PC to x86_64, więc ma osobny preset **Android Emulator** (plik `build/crit-tower-emulator.apk`).
+```powershell
+& "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --headless --path . --export-debug "Android Emulator" build/crit-tower-emulator.apk
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Medium_Phone
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r build\crit-tower-emulator.apk
+```
+Gra pojawi się na liście aplikacji emulatora jako „CRIT TOWER". FPS w emulatorze nie odzwierciedla wydajności telefonu.
+
+## 3b. Na komputerze, bez Androida
+Otwórz projekt w Godocie i naciśnij **F5**. Okno ma format pionowy 540×960, a kliknięcia myszą działają jak dotyk.
+
 ## 4. Testy (GUT)
 
 ```powershell
