@@ -17,7 +17,7 @@ Instrukcja dla Windows. Wersje użyte w projekcie: **Godot 4.8 stable**, szablon
 
 ### Sposób A — z edytora (najprostszy)
 1. Otwórz Godota → *Importuj* → wskaż `Documents\crit-tower\project.godot`.
-2. *Projekt → Eksportuj…* → wybierz preset **Android** → *Eksportuj projekt…* → odznacz *Eksportuj z debugowaniem*? **Nie — zostaw zaznaczone** → zapisz jako `build\crit-tower-debug.apk`.
+2. *Projekt → Eksportuj…* → wybierz preset **Android** → *Eksportuj projekt…* → zostaw zaznaczone *Eksportuj z debugowaniem* → zapisz jako `build\crit-tower-debug.apk`.
 
 ### Sposób B — jednym przyciskiem na telefon
 Przy podłączonym telefonie w prawym górnym rogu edytora pojawia się ikona Androida (*Remote Deploy*). Kliknięcie buduje, instaluje i uruchamia grę na telefonie.
