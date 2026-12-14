@@ -25,7 +25,7 @@ func _ready() -> void:
 	var top: float = Hud.safe_top_inset(root) + 24.0
 
 	_stats_label = Label.new()
-	_stats_label.position = Vector2(500, top)
+	_stats_label.position = Vector2(470, top + 108)
 	var ls := LabelSettings.new()
 	ls.font_size = 28
 	ls.outline_size = 6
@@ -35,6 +35,8 @@ func _ready() -> void:
 	root.add_child(_stats_label)
 
 	var toggle := _button("DEBUG", func() -> void: _panel.visible = not _panel.visible)
+	toggle.custom_minimum_size = Vector2(200, 100)
+	toggle.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	toggle.anchor_left = 1.0
 	toggle.anchor_right = 1.0
 	toggle.offset_left = -230.0
