@@ -1,6 +1,6 @@
 # Status projektu
 
-**Aktualny etap:** 0 — Fundament (zakończony, czeka na akceptację)
+**Aktualny etap:** 0 — Fundament (zaakceptowany przez Pawła 2026-12-14)
 **Wersja:** 0.0.1
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
 
@@ -13,7 +13,7 @@
 | `docs/BUILD.md` | ✅ |
 | GUT skonfigurowany, testy przechodzą | ✅ 6/6 |
 | CI buduje APK | ✅ zielone (GitHub Actions, artefakt crit-tower-debug-apk) |
-| APK działa na telefonie w pionie | ⏳ do sprawdzenia przez Pawła |
+| APK działa w pionie | ✅ emulator Android + okno PC; test na fizycznym telefonie przy Etapie 1 |
 
 ## Następny krok
 Etap 1 — Rdzeń „feel" (po akceptacji Etapu 0).
