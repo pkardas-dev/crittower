@@ -53,6 +53,16 @@ Otwórz projekt w Godocie i naciśnij **F5**. Okno ma format pionowy 540×960, a
 ## 3c. Sterowanie na PC
 A/D lub strzałki = ruch, Spacja/W = skok (przytrzymanie = wyżej), kliknięcie myszą = dotyk. Przycisk **DEBUG** w prawym górnym rogu.
 
+## 3d. Skróty deweloperskie (tylko wersja debug)
+Uruchomienie runu od razu na wybranym piętrze albo z ekranem kart:
+```powershell
+& "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . res://scenes/run/run.tscn -- --dev-floor=10
+```
+```powershell
+& "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . res://scenes/run/run.tscn -- --dev-cards
+```
+W grze przycisk **DEBUG** ma też: następne piętro, piętro 5 / 10, losowa karta, pełny ULT.
+
 ## 4. Testy (GUT)
 
 ```powershell

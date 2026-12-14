@@ -97,6 +97,8 @@ func _ready() -> void:
 		add_child(debug)
 
 	load_floor(run.floor_number)
+	if OS.is_debug_build():
+		_apply_dev_flags()
 
 
 func _exit_tree() -> void:
@@ -320,6 +322,15 @@ func debug_random_card() -> void:
 		run.add_card(offer[0].id)
 		player.apply_run(run, GameState.upgrade_pool)
 		hud.show_banner(offer[0].display_name, UiKit.RARITY_COLORS[offer[0].rarity], 1.2)
+
+
+## Dev shortcuts for automated captures: godot -- --dev-floor=5 --dev-cards
+func _apply_dev_flags() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--dev-floor="):
+			load_floor(clampi(arg.get_slice("=", 1).to_int(), 1, biome.floor_count))
+		elif arg == "--dev-cards":
+			_on_portal_entered.call_deferred()
 
 
 # --- Look -------------------------------------------------------------------

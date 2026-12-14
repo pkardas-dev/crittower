@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0] — 2026-12-14 — Etap 2: Vertical slice runu
+### Dodano
+- Menu główne: NOWY RUN, KONTYNUUJ (gdy jest zapisany run), pokój testowy (tylko debug).
+- Run przez Goblin Caves: 10 pięter z 15 ręcznie zrobionych segmentów (start, 2–4 losowe segmenty, wyjście), losowanych z ziarna runu. Test sprawdza, że każde piętro da się przejść.
+- Wrogowie: wojownik, łucznik, bombowiec (rzuca bomby z czerwonym kręgiem zasięgu), nietoperz (lata). HP i obrażenia rosną z piętrem (×1,13 i ×1,06 na piętro).
+- Pułapki: kolce i kruszące się platformy. Portal wyjścia otwiera się po zabiciu wszystkich wrogów.
+- Mini-boss Goblin Shaman (piętro 5: salwy, przywoływanie, teleport) i Goblin King (piętro 10: szarża, bomby, przywoływanie, druga faza od 50% HP z rykiem). Słaby punkt na głowie, intro z przybliżeniem kamery, pasek HP bossa.
+- Karty: wybór 1 z 3 po każdym piętrze, 16 kart w 4 rzadkościach + karta przeklęta, poziomy kart, przelosowanie (1 darmowe na run, potem za złoto 25, 50, 75…).
+- Ultimate Knighta: Whirlwind (ładuje się trafieniami, przycisk ULT).
+- HUD: HP, złoto, piętro, liczba wrogów, pasek ULT, pasek bossa, banery.
+- Ekran końca runu: zwycięstwo lub porażka, największe trafienie z tierem, obrażenia, zabójstwa, złoto, czas, build; GRAJ PONOWNIE i Menu.
+- Zapis runu na początku każdego piętra i przy wyjściu z aplikacji (atomowy zapis z kopią `.bak`). Wznowienie zaczyna to samo piętro od nowa.
+- Nowe dźwięki: wybuch, ryk bossa, karty, portal, zwycięstwo, porażka.
+- Debug: skok na następne piętro, piętro 5 i 10, losowa karta, pełny ULT, nowi wrogowie.
+- Testy: 57 (w tym test integracyjny przechodzący cały run 1–10, wznowienie i śmierć).
+
 ## [0.1.1] — 2026-12-14 — Strojenie po ocenie Pawła
 ### Zmieniono
 - Szybszy ruch Knighta (620 → 820) i szybsze przyspieszenie.

@@ -28,3 +28,15 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Dodatkowy autoload niepotrzebny:** stan sesji i uchwyty do danych trzyma `GameState` (`config`, `crit`, `feel`, `controls`, `run_rng`, `fx_rng`).
 - **2026-12-14 — CI: ostrzeżenia GDScript jako błędy** (`tools/strict_warnings.cfg` kopiowany do `override.cfg` tylko w CI).
 - **2026-12-14 — Strojenie po teście Pawła:** ruch 820, skok 1900, min. siła skoku 0,8. Zasada projektowania pięter: odstęp pionowy między platformami ≤ 250 px, żeby nawet najkrótszy tap dawał wejście piętro wyżej.
+
+## Etap 2
+
+- **2026-12-14 — Piętro = pionowy stos segmentów** (start, 2–4 losowe z 15, wyjście), segment ma 660 px wysokości i 3 rzędy platform. Kolejność i wrogowie zależą od ziarna runu i numeru piętra, więc wznowione piętro jest identyczne. Test BFS sprawdza przejście dla wielu ziaren.
+- **2026-12-14 — Wznowienie zaczyna piętro od nowa** ze stanem z jego początku (HP, złoto, ULT, RNG). Zapis przy pauzie aplikacji zapisuje ten sam stan, więc wyjście z gry w trakcie piętra nic nie daje ani nie zabiera.
+- **2026-12-14 — Wrogowie w runie nie odradzają się;** portal otwiera się po zabiciu wszystkich (przywołańce bossa się nie liczą i giną razem z nim).
+- **2026-12-14 — Wybór karty pauzuje grę** (krótkie spowolnienie 0,35 s, potem `SceneTree.paused`); ekrany kart i podsumowania oraz `AudioManager` działają w trybie `ALWAYS`.
+- **2026-12-14 — Reroll:** 1 darmowy na run, potem 25 złota + 25 za każdy kolejny (wartości w `balance.tres`).
+- **2026-12-14 — Nazwy kart po angielsku** (jak w specyfikacji §6), opisy i rzadkości po polsku. Do ujednolicenia przy lokalizacji (Etap 7).
+- **2026-12-14 — Śmierć bossa:** hitstop 0,25 s + spowolnienie 0,6 s przez `Engine.time_scale` (wyjątek od lokalnego hitstopu, bo to moment całej sceny).
+- **2026-12-14 — Ultimate Knighta = Whirlwind** (3 s wirowania z obrażeniami co 0,15 s w promieniu 280 px), ładowany trafieniami; krytyki ładują mocniej.
+

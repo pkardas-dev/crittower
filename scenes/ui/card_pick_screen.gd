@@ -105,7 +105,7 @@ func _build_card(card: UpgradeData) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override(&"separation", 14)
 	p.add_child(v)
-	var rarity := UiKit.label("CURSED" if card.cursed else UiKit.RARITY_NAMES[card.rarity], 26, frame, 6)
+	var rarity := UiKit.label("PRZEKLĘTA" if card.cursed else UiKit.RARITY_NAMES[card.rarity], 26, frame, 6)
 	rarity.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(rarity)
 	var glyph := UiKit.label(card.glyph, 110, card.color, 12)

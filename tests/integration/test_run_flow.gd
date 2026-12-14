@@ -22,6 +22,12 @@ func after_each() -> void:
 	SaveManager.clear_run()
 
 
+## Real-time wait that keeps running while the tree is paused (card screen,
+## summary). GUT's own wait_seconds would freeze with the paused tree.
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true, false, true).timeout
+
+
 func _kill_all() -> void:
 	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
 		var e: Enemy = node as Enemy
@@ -58,10 +64,10 @@ func test_full_run_floor_1_to_10() -> void:
 			break
 		assert_eq(_scene._enemies_left, 0, "floor %d cleared" % floor_number)
 		if floor_number == biome.miniboss_floor:
-			await wait_seconds(1.2)
+			await _wait(1.2)
 		assert_true(_scene.portal.is_open, "portal open on floor %d" % floor_number)
 		_scene.player.global_position = _scene.portal.global_position + Vector2(0, -100)
-		await wait_seconds(0.8)
+		await _wait(0.8)
 		var screen: CardPickScreen = _find_card_screen()
 		assert_not_null(screen, "card screen after floor %d" % floor_number)
 		if screen == null:
@@ -69,12 +75,12 @@ func test_full_run_floor_1_to_10() -> void:
 		assert_true(get_tree().paused)
 		assert_eq(screen._offer.size(), 3)
 		screen._choose(screen._offer[0], screen._cards[0])
-		await wait_seconds(0.4)
+		await _wait(0.4)
 		assert_false(get_tree().paused)
 	assert_eq(_scene.run.card_order.size() > 0, true)
 	assert_true(_scene.run.kills > 0)
 	# Boss died above: hitstop + slowmo + victory delay, then the summary.
-	await wait_seconds(4.0)
+	await _wait(4.0)
 	var summary: RunSummaryScreen = _find_summary()
 	assert_not_null(summary, "victory summary shown")
 	if summary:
@@ -105,13 +111,13 @@ func test_resume_restarts_same_floor() -> void:
 	assert_eq(_scene.layout.spawns.size(), spawns)
 
 
-func test_death_shows_defeat_find_summary() -> void:
+func test_death_shows_defeat_summary() -> void:
 	GameState.debug_god_mode = false
 	_scene = RUN_SCENE.instantiate() as RunScene
 	get_tree().root.add_child(_scene)
 	await wait_physics_frames(2)
 	_scene.player.take_damage(1.0e9, _scene.player.global_position)
-	await wait_seconds(2.0)
+	await _wait(2.0)
 	var summary: RunSummaryScreen = _find_summary()
 	assert_not_null(summary)
 	if summary:

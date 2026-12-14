@@ -6,6 +6,9 @@ extends Resource
 enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
 enum StatKind { FLAT, PERCENT, MULTIPLIER }
 
+## Stats stored as fractions (0.08 = 8%): FLAT values are shown ×100.
+const FRACTION_STATS: Array[StringName] = [&"crit_chance", &"crit_damage", &"lifesteal"]
+
 @export var id: StringName
 @export var display_name: String
 ## Placeholders: {v} = first stat effect at the shown level, {s} = special value.
@@ -61,7 +64,8 @@ func _format_stat(i: int, level: int) -> String:
 			return _format_number(stat_values[i] * level * 100.0)
 		StatKind.MULTIPLIER:
 			return _format_number(pow(stat_values[i], float(level)))
-	return _format_number(stat_values[i] * level)
+	var scale: float = 100.0 if FRACTION_STATS.has(StringName(stat_names[i])) else 1.0
+	return _format_number(stat_values[i] * level * scale)
 
 
 static func _format_number(v: float) -> String:

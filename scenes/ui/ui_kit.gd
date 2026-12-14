@@ -5,7 +5,7 @@ extends RefCounted
 const GOLD: Color = Color(1, 0.82, 0.2)
 const PANEL_BG: Color = Color(0.1, 0.08, 0.14, 0.94)
 const RARITY_COLORS: Array[Color] = [Color(0.75, 0.78, 0.82), Color(0.3, 0.6, 1.0), Color(0.7, 0.35, 1.0), Color(1.0, 0.75, 0.15)]
-const RARITY_NAMES: PackedStringArray = ["Common", "Rare", "Epic", "Legendary"]
+const RARITY_NAMES: PackedStringArray = ["Zwykła", "Rzadka", "Epicka", "Legendarna"]
 const CURSED_COLOR: Color = Color(0.75, 0.2, 0.9)
 
 

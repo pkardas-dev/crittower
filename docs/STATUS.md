@@ -1,23 +1,24 @@
 # Status projektu
 
-**Aktualny etap:** 2 — Vertical slice runu (**WSTRZYMANY na prośbę Pawła, 2026-12-14**)
-**Wersja:** 0.1.1 (ostatnia zaakceptowana, na `main`); praca nad Etapem 2 jest na lokalnej gałęzi `etap-2-wip`
-
-## Etap 2 — gdzie przerwano
-Zrobione (kod napisany, testy jednostkowe 53/53 przechodzą):
-- dane runu: 16 kart + pula z rzadkościami, RunState, atomowy zapis z kopią `.bak`, losowanie kart z rerollem,
-- generator pięter z 15 segmentów Goblin Caves + test, że każde piętro da się przejść,
-- 4 typy wrogów (wojownik, łucznik, bombowiec, nietoperz), kolce, kruszące się platformy, portal wyjścia,
-- Goblin Shaman (piętro 5) i Goblin King (piętro 10, 2 fazy),
-- gracz: efekty kart, ultimate Whirlwind; HUD z paskiem bossa i przyciskiem ULT,
-- ekrany: wybór karty, podsumowanie runu, menu główne; scena runu `scenes/run/run.tscn`; nowe dźwięki.
-
-Niezweryfikowane / do dokończenia:
-- test integracyjny `tests/integration/test_run_flow.gd` (pełny run 1–10) zawiesił się przy pierwszym uruchomieniu — trzeba znaleźć przyczynę (podejrzenie: pauza drzewa podczas wyboru karty lub `await` w teście),
-- scena runu i menu nie były jeszcze uruchomione ręcznie; dlatego scena startowa to nadal pokój testowy (`main_scene` przełączyć na `res://scenes/ui/main_menu.tscn` po weryfikacji),
-- potem: nagranie kontrolne, APK, CHANGELOG/DECISIONS/BUILD, commit na `main`, CI, raport z §13.
-
+**Aktualny etap:** 2 — Vertical slice runu (zakończony, czeka na ocenę Pawła)
+**Wersja:** 0.2.0
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
+
+## Etap 2 — kryteria
+| Kryterium | Stan |
+|---|---|
+| Goblin Caves: 10 pięter z segmentów, 4 typy wrogów, pułapki, wyjście | ✅ |
+| Karty: wybór 1 z 3, 15+ kart, rzadkości, reroll | ✅ 16 kart |
+| Mini-boss na 5, Goblin King na 10 z 2 fazami | ✅ |
+| HUD: HP, ULT, piętro, złoto runu | ✅ |
+| Ekran śmierci/zwycięstwa z największym trafieniem | ✅ |
+| Pełny run 1→10 bez błędów | ✅ test integracyjny; ⏳ ręczna gra Pawła |
+| Każdy run jest inny | ✅ test generatora (różne ziarna → różne piętra) |
+| Stan runu przetrwa zamknięcie aplikacji | ✅ test wznowienia; ⏳ sprawdzić na telefonie |
+| Testy GUT | ✅ 57/57, bez ostrzeżeń GDScript |
+
+## Etap 1
+Zaakceptowany 2026-12-14 (z poprawką 0.1.1).
 
 ## Etap 1 — kryteria
 | Kryterium | Stan |
@@ -32,4 +33,4 @@ Niezweryfikowane / do dokończenia:
 Zaakceptowany 2026-12-14.
 
 ## Następny krok
-Ocena Etapu 1 przez Pawła → ewentualne poprawki „feel" → Etap 2 (vertical slice runu).
+Ocena Etapu 2 przez Pawła → poprawki → Etap 3.

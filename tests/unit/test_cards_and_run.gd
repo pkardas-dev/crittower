@@ -80,3 +80,12 @@ func test_every_card_survives_all_levels() -> void:
 		var stats: StatBlock = run.build_stats(knight, _pool)
 		assert_gt(stats.get_value(Stats.MAX_HP), 0.0, c.id)
 		assert_false(c.describe(c.max_level).contains("{"), "unfilled placeholder in " + c.id)
+
+
+func test_descriptions_show_percentages() -> void:
+	var pool: UpgradePool = load("res://data/upgrades/upgrade_pool.tres") as UpgradePool
+	assert_eq(pool.find(&"eagle_eye").describe(1), "+8% szansy na krytyka")
+	assert_eq(pool.find(&"sharpened_blade").describe(2), "+30% obrażeń")
+	assert_eq(pool.find(&"vampiric_touch").describe(1), "Leczy 2% zadanych obrażeń")
+	for card: UpgradeData in pool.cards:
+		assert_false(card.describe(1).contains("{"), "placeholder left in %s" % card.id)
