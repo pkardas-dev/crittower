@@ -24,6 +24,7 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	boss = data as BossData
+	status_scale = GameState.config.boss_status_scale
 	super._ready()
 	_rng.seed = hash(spawn_position)
 	_teleport_timer = boss.teleport_interval

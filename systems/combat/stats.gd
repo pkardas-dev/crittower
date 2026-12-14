@@ -19,3 +19,5 @@ const LUCK: StringName = &"luck"
 const GOLD_GAIN: StringName = &"gold_gain"
 const XP_GAIN: StringName = &"xp_gain"
 const COOLDOWN_REDUCTION: StringName = &"cooldown_reduction"
+## Added to the crit tier step (1.5 → 1.5 + crit_step).
+const CRIT_STEP: StringName = &"crit_step"

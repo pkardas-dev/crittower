@@ -13,6 +13,15 @@ var card_levels: Dictionary[StringName, int] = {}
 var card_order: Array[StringName] = []
 var free_rerolls: int = 0
 var paid_rerolls: int = 0
+var second_wind_used: bool = false
+var elite_kills: int = 0
+var evolutions_taken: int = 0
+## Enemy id -> kills this run (bestiary).
+var kills_by_type: Dictionary[String, int] = {}
+## Equipment found during the run, granted at the end.
+var loot: Array[Dictionary] = []
+## Next floor's door type (DoorType) and the doors already taken.
+var next_door: int = 0
 var ult_charge: float = 0.0
 var rng_state: int = 0
 var elapsed: float = 0.0
@@ -28,6 +37,13 @@ var victory: bool = false
 
 func level_of(card_id: StringName) -> int:
 	return card_levels.get(card_id, 0)
+
+
+func record_kill(enemy_id: StringName, elite: bool) -> void:
+	kills += 1
+	kills_by_type[String(enemy_id)] = int(kills_by_type.get(String(enemy_id), 0)) + 1
+	if elite:
+		elite_kills += 1
 
 
 func add_card(card_id: StringName) -> void:
@@ -81,12 +97,18 @@ func to_dict() -> Dictionary:
 		"card_order": order,
 		"free_rerolls": free_rerolls,
 		"paid_rerolls": paid_rerolls,
+		"second_wind_used": second_wind_used,
+		"next_door": next_door,
 		"ult_charge": ult_charge,
 		"elapsed": elapsed,
 		"biggest_hit": biggest_hit,
 		"biggest_hit_tier": biggest_hit_tier,
 		"total_damage": total_damage,
 		"kills": kills,
+		"elite_kills": elite_kills,
+		"evolutions_taken": evolutions_taken,
+		"kills_by_type": kills_by_type.duplicate(),
+		"loot": loot.duplicate(true),
 	}
 
 
@@ -106,10 +128,20 @@ static func from_dict(d: Dictionary) -> RunState:
 		r.card_order.append(StringName(str(k)))
 	r.free_rerolls = int(d.get("free_rerolls", 0))
 	r.paid_rerolls = int(d.get("paid_rerolls", 0))
+	r.second_wind_used = bool(d.get("second_wind_used", false))
+	r.next_door = int(d.get("next_door", 0))
 	r.ult_charge = float(d.get("ult_charge", 0.0))
 	r.elapsed = float(d.get("elapsed", 0.0))
 	r.biggest_hit = float(d.get("biggest_hit", 0.0))
 	r.biggest_hit_tier = int(d.get("biggest_hit_tier", 0))
 	r.total_damage = float(d.get("total_damage", 0.0))
 	r.kills = int(d.get("kills", 0))
+	r.elite_kills = int(d.get("elite_kills", 0))
+	r.evolutions_taken = int(d.get("evolutions_taken", 0))
+	var kbt: Dictionary = d.get("kills_by_type", {})
+	for k: Variant in kbt:
+		r.kills_by_type[str(k)] = int(kbt[k])
+	for item: Variant in d.get("loot", []):
+		if item is Dictionary:
+			r.loot.append(Profile._normalise_item(item as Dictionary))
 	return r

@@ -33,7 +33,7 @@ func test_no_temp_file_left() -> void:
 func test_migration_from_v0() -> void:
 	var old: Dictionary = {"coins": 77, "floor_number": 3}
 	var d: Dictionary = SaveManager.migrate(old)
-	assert_eq(int(d["version"]), 1)
+	assert_eq(int(d["version"]), SaveManager.SAVE_VERSION)
 	assert_eq(int(d["gold"]), 77)
 	assert_false(d.has("coins"))
 

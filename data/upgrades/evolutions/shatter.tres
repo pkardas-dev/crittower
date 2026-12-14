@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shatter"
+display_name = "Shatter"
+description = "Zamrożeni wrogowie zawsze dostają MEGA CRIT"
+rarity = 3
+cursed = false
+max_level = 1
+glyph = "✪"
+color = Color(0.4, 0.95, 1.0, 1)
+classes = PackedStringArray()
+is_evolution = true
+requires = PackedStringArray("frost_enchant", "brutality")
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"shatter"
+special_values = PackedFloat32Array(1.0)

@@ -1,21 +1,35 @@
 # Status projektu
 
-**Aktualny etap:** 2 — Vertical slice runu (zakończony, czeka na ocenę Pawła)
-**Wersja:** 0.2.0
+**Aktualny etap:** 3 + 4 — Buildy i progresja meta (zakończone razem, czekają na ocenę Pawła)
+**Wersja:** 0.4.0
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
 
-## Etap 2 — kryteria
+## Etap 3 — kryteria
 | Kryterium | Stan |
 |---|---|
-| Goblin Caves: 10 pięter z segmentów, 4 typy wrogów, pułapki, wyjście | ✅ |
-| Karty: wybór 1 z 3, 15+ kart, rzadkości, reroll | ✅ 16 kart |
-| Mini-boss na 5, Goblin King na 10 z 2 fazami | ✅ |
-| HUD: HP, ULT, piętro, złoto runu | ✅ |
-| Ekran śmierci/zwycięstwa z największym trafieniem | ✅ |
-| Pełny run 1→10 bez błędów | ✅ test integracyjny; ⏳ ręczna gra Pawła |
-| Każdy run jest inny | ✅ test generatora (różne ziarna → różne piętra) |
-| Stan runu przetrwa zamknięcie aplikacji | ✅ test wznowienia; ⏳ sprawdzić na telefonie |
-| Testy GUT | ✅ 57/57, bez ostrzeżeń GDScript |
+| 3 klasy z ultimate | ✅ Knight, Ranger, Mage |
+| 40+ kart, statusy, wyzwalacze, towarzysze, karty przeklęte | ✅ 44 karty + 8 ewolucji |
+| 8 ewolucji + Księga Ewolucji | ✅ |
+| Wybór drzwi, elity z modyfikatorami | ✅ |
+| Test jednostkowy dla każdej ewolucji | ✅ 8 testów (warunek + efekt) |
+| Build > 1M w jednym trafieniu do piętra 10 (z debug), efektownie | ✅ test: ~1,2M na Goblin Kingu; nagranie GODLIKE ×4 |
+| Żadna karta nie psuje gry (5 poziomów każdej karty) | ✅ test: wszystkie karty na maks. dla każdej klasy, z ultimate i elitami |
+
+## Etap 4 — kryteria
+| Kryterium | Stan |
+|---|---|
+| Zapis profilu, Obóz | ✅ |
+| Poziom konta odblokowuje funkcje | ✅ kuźnia od 3, talenty od 5 |
+| Talenty: ogólne + 3 klasy, 3 gałęzie, keystone | ✅ 108 węzłów |
+| Ekwipunek: afiksy, rzadkości, zestawy, kuźnia | ✅ |
+| Bestiariusz | ✅ |
+| 10 przegranych runów wyraźnie wzmacnia postać | ✅ symulacja: DPS +72%, HP +69% |
+| Migracja zapisu ze starszej wersji (test) | ✅ |
+| Ekran ekwipunku czytelny na małym telefonie | ✅ test szerokości; ⏳ ocena Pawła na telefonie |
+| Testy GUT | ✅ 91/91, bez ostrzeżeń GDScript |
+
+## Etap 2
+Zaakceptowany 2026-12-14.
 
 ## Etap 1
 Zaakceptowany 2026-12-14 (z poprawką 0.1.1).
@@ -33,4 +47,4 @@ Zaakceptowany 2026-12-14 (z poprawką 0.1.1).
 Zaakceptowany 2026-12-14.
 
 ## Następny krok
-Ocena Etapu 2 przez Pawła → poprawki → Etap 3.
+Ocena Etapów 3 i 4 przez Pawła → poprawki → Etap 5.

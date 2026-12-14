@@ -10,6 +10,8 @@ enum Behaviour { STAND, WALK, SHOOT, BOMB, FLY, BOSS }
 @export var behaviour: Behaviour
 @export var body_size: Vector2
 @export var body_color: Color
+## Bestiary description.
+@export_multiline var lore: String
 
 @export_group("Stats")
 @export var max_hp: float

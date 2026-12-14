@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MetaConfig" format=3]
+
+[ext_resource type="Script" path="res://systems/meta/meta_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+xp_base = 80.0
+xp_exponent = 1.25
+max_level = 50
+unlock_equipment_level = 1
+unlock_forge_level = 3
+unlock_talents_level = 5
+xp_per_floor = 25
+xp_per_kill = 2
+xp_victory_bonus = 200
+shards_per_floor = 1.0
+shards_miniboss = 4
+shards_boss = 10
+ore_per_floor = 0.5
+ore_per_elite = 2
+essence_per_evolution = 2
+essence_boss = 3
+item_every_floors = 3
+drop_weights_run_end = PackedFloat32Array(55, 30, 12, 3, 0, 0)
+drop_weights_elite = PackedFloat32Array(30, 40, 22, 7, 1, 0)
+drop_weights_chest = PackedFloat32Array(20, 40, 28, 10, 2, 0)
+drop_weights_boss = PackedFloat32Array(0, 20, 45, 27, 7, 1)
+set_chance = 0.3
+unique_chance = 0.35
+max_item_level = 10
+item_level_bonus = 0.12
+upgrade_gold_base = 40
+upgrade_gold_growth = 1.45
+upgrade_ore_per_level = 1
+merge_gold = PackedInt32Array(50, 120, 300, 800, 2000)
+reroll_essence = 2
+bestiary_thresholds = PackedInt32Array(10, 50, 200)
+bestiary_bonus = 0.05

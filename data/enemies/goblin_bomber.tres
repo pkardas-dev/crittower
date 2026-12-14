@@ -27,3 +27,4 @@ projectile_gravity = 1800
 explode_radius = 150
 fuse_time = 1.6
 hover_amplitude = 0
+lore = "Jego bomby leżą chwilę na ziemi i świecą czerwonym kręgiem. Sam też nie wie, kiedy wybuchną."

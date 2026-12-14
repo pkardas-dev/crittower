@@ -19,4 +19,13 @@ signal boss_phase_changed(phase: int, title: String)
 signal boss_defeated(boss: Node2D)
 signal ultimate_changed(charge: float)
 signal floor_cleared
+## A DoT tick or proc damaged an enemy (numbers only, no hitstop/shake).
+signal dot_damage(target: Node2D, amount: float, element: int, pos: Vector2)
+## A Splitting elite died: the run scene spawns its small copies.
+signal enemy_split(enemy: Node2D, pos: Vector2)
+signal coins_dropped(pos: Vector2, count: int)
+## Visual lightning between two points (chain lightning, Thunder Judgement).
+signal lightning(from: Vector2, to: Vector2)
+## Short text popup in the world (e.g. "UNIK!", "ZAMROŻONY").
+signal world_text(pos: Vector2, text: String, color: Color)
 @warning_ignore_restore("unused_signal")

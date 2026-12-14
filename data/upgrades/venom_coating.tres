@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"venom_coating"
+display_name = "Venom Coating"
+description = "Każde trafienie: +{s} stacków trucizny"
+rarity = 0
+cursed = false
+max_level = 5
+glyph = "☣"
+color = Color(0.45, 0.95, 0.3, 1)
+classes = PackedStringArray()
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"venom"
+special_values = PackedFloat32Array(1.0, 1.0, 2.0, 2.0, 3.0)

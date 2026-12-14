@@ -9,6 +9,10 @@ enum StatKind { FLAT, PERCENT, MULTIPLIER }
 ## Stats stored as fractions (0.08 = 8%): FLAT values are shown ×100.
 const FRACTION_STATS: Array[StringName] = [&"crit_chance", &"crit_damage", &"lifesteal"]
 
+
+func allows_class(class_id: StringName) -> bool:
+	return classes.is_empty() or classes.has(String(class_id))
+
 @export var id: StringName
 @export var display_name: String
 ## Placeholders: {v} = first stat effect at the shown level, {s} = special value.
@@ -18,6 +22,11 @@ const FRACTION_STATS: Array[StringName] = [&"crit_chance", &"crit_damage", &"lif
 @export var max_level: int
 @export var glyph: String
 @export var color: Color
+## Classes that can be offered this card (empty = every class).
+@export var classes: PackedStringArray
+## Evolution cards: offered once both `requires` cards are at max level.
+@export var is_evolution: bool
+@export var requires: PackedStringArray
 
 @export_group("Stat effects (per level)")
 @export var stat_names: PackedStringArray

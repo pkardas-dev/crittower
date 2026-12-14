@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fire_enchant"
+display_name = "Fire Enchant"
+description = "{s}% szansy na podpalenie"
+rarity = 1
+cursed = false
+max_level = 5
+glyph = "♨"
+color = Color(1.0, 0.55, 0.15, 1)
+classes = PackedStringArray()
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"fire"
+special_values = PackedFloat32Array(25.0, 40.0, 55.0, 70.0, 85.0)

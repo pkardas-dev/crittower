@@ -89,7 +89,7 @@ func _refresh_styles() -> void:
 
 
 ## A damage number for a hit on `target_id` (instance id; 0 = no grouping).
-func show_damage(pos: Vector2, amount: float, tier: int, target_id: int) -> void:
+func show_damage(pos: Vector2, amount: float, tier: int, target_id: int, overflow: int = 0) -> void:
 	if Settings.number_density == Settings.NumberDensity.OFF:
 		return
 	_refresh_styles()
@@ -111,6 +111,8 @@ func show_damage(pos: Vector2, amount: float, tier: int, target_id: int) -> void
 	var tier_label: Label = _tier_labels[i]
 	if tier > 0:
 		tier_label.text = GameState.crit.tier_names[style_index]
+		if overflow > 0:
+			tier_label.text += " ×%d" % (overflow + 1)
 		tier_label.label_settings = _tier_styles[style_index]
 		tier_label.visible = true
 		tier_label.material = _rainbow_material if tier >= 4 else null

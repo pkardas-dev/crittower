@@ -76,6 +76,17 @@ func fire(origin: Vector2, velocity: Vector2, damage: float, gravity: float = 0.
 			return
 
 
+## A bomb that is already on the ground (elite death blast): ring, then boom.
+func place_bomb(at: Vector2, damage: float, radius: float, fuse: float) -> void:
+	fire(at, Vector2.ZERO, damage, 0.0, radius, fuse)
+	for i: int in range(POOL_SIZE - 1, -1, -1):
+		if _active[i] == 1 and _nodes[i].global_position == at and _landed[i] == 0:
+			_landed[i] = 1
+			_bombs[i].visible = false
+			_rings[i].visible = true
+			return
+
+
 func clear_all() -> void:
 	for i: int in range(POOL_SIZE):
 		_active[i] = 0

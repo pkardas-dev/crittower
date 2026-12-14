@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"thorns"
+display_name = "Thorns"
+description = "Trafiony oddajesz {s}% obrażeń"
+rarity = 0
+cursed = false
+max_level = 5
+glyph = "✥"
+color = Color(0.55, 0.8, 0.35, 1)
+classes = PackedStringArray()
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"thorns"
+special_values = PackedFloat32Array(50.0, 80.0, 110.0, 140.0, 180.0)

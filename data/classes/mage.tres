@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/class_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/mage_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mage"
+display_name = "Mage"
+visual_scene = ExtResource("2")
+color = Color(0.45, 0.35, 0.85, 1)
+attack_text = "Kula energii z małym obszarem wybuchu."
+passive_text = "Ataki nakładają losowy element (ogień, mróz, porażenie, trucizna)."
+ultimate_name = "Meteor"
+ultimate_text = "Meteor z ogromnym obszarem i podpaleniem."
+attack_kind = 2
+ultimate = 2
+max_hp = 75.0
+damage = 15.0
+attack_speed = 1.3
+crit_chance = 0.1
+crit_damage = 2.0
+move_speed = 820.0
+jump_power = 1900.0
+armor = 0.0
+knockback = 1.0
+area = 1.0
+gravity = 4200.0
+max_fall_speed = 2200.0
+ground_accel = 7500.0
+ground_decel = 8000.0
+air_accel = 4000.0
+body_size = Vector2(60, 108)
+attack_range = 680.0
+attack_half_height = 90.0
+attack_back_reach = 30.0
+projectile_speed = 1150.0
+projectile_radius = 30.0
+projectile_aoe = 120.0
+projectile_aoe_ratio = 0.6
+passive_stat_names = PackedStringArray()
+passive_stat_kinds = PackedInt32Array()
+passive_stat_values = PackedFloat32Array()
+passive_element_chance = 1.0
+element_doses = PackedInt32Array(0, 1, 20, 1, 2, 1, 1)
+knockback_resist = 0.0

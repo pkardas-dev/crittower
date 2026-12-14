@@ -13,7 +13,7 @@ func _ready() -> void:
 
 func set_values(hp: float, max_hp: float) -> void:
 	_ratio = clampf(hp / maxf(max_hp, 1.0), 0.0, 1.0)
-	_text = "%s / %s" % [NumberFormatter.format(ceilf(hp)), NumberFormatter.format(max_hp)]
+	_text = "%s / %s" % [NumberFormatter.format(ceilf(hp - 0.01)), NumberFormatter.format(roundf(max_hp))]
 	queue_redraw()
 
 

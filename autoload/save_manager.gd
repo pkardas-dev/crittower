@@ -2,7 +2,7 @@ extends Node
 ## Persistent storage: JSON in user://, `version` field + migrations,
 ## atomic writes (temp file -> replace) and a .bak copy of the previous save.
 
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 const PROFILE_PATH: String = "user://profile.json"
 const RUN_PATH: String = "user://run.json"
 
@@ -56,6 +56,22 @@ func migrate(data: Dictionary) -> Dictionary:
 			d["gold"] = d["coins"]
 			d.erase("coins")
 		version = 1
+	if version < 2:
+		# v1 (0.2.x): runs had no class (Knight only) and no doors; a v1 profile
+		# kept currencies flat at the top level.
+		if d.has("run_seed") or d.has("floor_number"):
+			if not d.has("class_id"):
+				d["class_id"] = "knight"
+			if not d.has("next_door"):
+				d["next_door"] = 0
+		else:
+			var cur: Dictionary = d.get("currencies", {})
+			for key: String in Profile.CURRENCIES:
+				if d.has(key) and not cur.has(key):
+					cur[key] = d[key]
+					d.erase(key)
+			d["currencies"] = cur
+		version = 2
 	d["version"] = version
 	return d
 
@@ -73,6 +89,17 @@ func load_run() -> RunState:
 	if d.is_empty():
 		return null
 	return RunState.from_dict(d)
+
+
+func load_profile() -> Profile:
+	var d: Dictionary = load_json(PROFILE_PATH)
+	if d.is_empty():
+		return Profile.new()
+	return Profile.from_dict(d)
+
+
+func save_profile(profile: Profile) -> bool:
+	return save_json(PROFILE_PATH, profile.to_dict())
 
 
 func clear_run() -> void:

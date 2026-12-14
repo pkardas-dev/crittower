@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/class_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/ranger_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ranger"
+display_name = "Ranger"
+visual_scene = ExtResource("2")
+color = Color(0.3, 0.6, 0.32, 1)
+attack_text = "Strzała w najbliższego wroga, z auto-namierzaniem."
+passive_text = "+15% szansy na krytyka."
+ultimate_name = "Arrow Rain"
+ultimate_text = "Deszcz strzał na cały ekran przez 2,5 s."
+attack_kind = 1
+ultimate = 1
+max_hp = 80.0
+damage = 10.0
+attack_speed = 1.9
+crit_chance = 0.1
+crit_damage = 2.0
+move_speed = 820.0
+jump_power = 1900.0
+armor = 0.0
+knockback = 1.0
+area = 1.0
+gravity = 4200.0
+max_fall_speed = 2200.0
+ground_accel = 7500.0
+ground_decel = 8000.0
+air_accel = 4000.0
+body_size = Vector2(60, 108)
+attack_range = 760.0
+attack_half_height = 90.0
+attack_back_reach = 30.0
+projectile_speed = 1800.0
+projectile_radius = 26.0
+projectile_aoe = 0.0
+projectile_aoe_ratio = 0.0
+passive_stat_names = PackedStringArray("crit_chance")
+passive_stat_kinds = PackedInt32Array(0)
+passive_stat_values = PackedFloat32Array(0.15)
+passive_element_chance = 0.0
+element_doses = PackedInt32Array(0, 1, 20, 1, 2, 1, 1)
+knockback_resist = 0.0

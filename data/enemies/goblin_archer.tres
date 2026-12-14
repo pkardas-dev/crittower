@@ -27,3 +27,4 @@ projectile_gravity = 0
 explode_radius = 0
 fuse_time = 0
 hover_amplitude = 0
+lore = "Strzela zawsze po krótkim błysku. Gdyby umiał celować bez niego, byłby groźny."

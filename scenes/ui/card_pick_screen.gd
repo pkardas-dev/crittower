@@ -10,6 +10,9 @@ const CARD_SIZE: Vector2 = Vector2(320, 560)
 var run: RunState
 var pool: UpgradePool
 var luck: float = 0.0
+## Treasure chests offer only this rarity and up.
+var min_rarity: int = 0
+var title_text: String = "Wybierz ulepszenie"
 var _row: HBoxContainer
 var _reroll: Button
 var _cards: Array[Control] = []
@@ -35,7 +38,7 @@ func _ready() -> void:
 	box.custom_minimum_size = Vector2(1040, 0)
 	box.position = Vector2(-520, -480)
 	root.add_child(box)
-	var title := UiKit.label("Wybierz ulepszenie", 64, UiKit.GOLD, 12)
+	var title := UiKit.label(title_text, 64, UiKit.GOLD, 12)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	_row = HBoxContainer.new()
@@ -46,7 +49,11 @@ func _ready() -> void:
 	_reroll.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_reroll.pressed.connect(_on_reroll)
 	box.add_child(_reroll)
-	_deal(CardPicker.offer(pool, run.card_levels, luck, GameState.run_rng))
+	_deal(_roll())
+
+
+func _roll() -> Array[UpgradeData]:
+	return CardPicker.offer(pool, run.card_levels, luck, GameState.run_rng, -1, run.class_id, min_rarity)
 
 
 func _reroll_cost() -> int:
@@ -72,7 +79,7 @@ func _on_reroll() -> void:
 	else:
 		return
 	AudioManager.play(&"card_flip", 0.8)
-	_deal(CardPicker.offer(pool, run.card_levels, luck, GameState.run_rng))
+	_deal(_roll())
 
 
 func _deal(offer: Array[UpgradeData]) -> void:
@@ -89,7 +96,7 @@ func _deal(offer: Array[UpgradeData]) -> void:
 		tween.tween_interval(0.12 * i)
 		tween.tween_callback(func() -> void: AudioManager.play(&"card_flip", 1.0 + 0.1 * i))
 		tween.tween_property(card, "scale", Vector2(1.0, 1.0), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		if offer[i].rarity == UpgradeData.Rarity.LEGENDARY:
+		if offer[i].rarity == UpgradeData.Rarity.LEGENDARY or offer[i].is_evolution:
 			tween.tween_callback(func() -> void: AudioManager.play(&"legendary"))
 	_update_reroll()
 	if offer.is_empty():
@@ -99,13 +106,18 @@ func _deal(offer: Array[UpgradeData]) -> void:
 func _build_card(card: UpgradeData) -> Control:
 	var level: int = run.level_of(card.id) + 1
 	var frame: Color = UiKit.CURSED_COLOR if card.cursed else UiKit.RARITY_COLORS[card.rarity]
+	if card.is_evolution:
+		frame = Color(1.0, 0.9, 0.5)
 	var p := UiKit.panel(Color(0.13, 0.11, 0.18, 0.98), frame, 26)
 	p.custom_minimum_size = CARD_SIZE
 	p.pivot_offset = CARD_SIZE * 0.5
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override(&"separation", 14)
 	p.add_child(v)
-	var rarity := UiKit.label("PRZEKLĘTA" if card.cursed else UiKit.RARITY_NAMES[card.rarity], 26, frame, 6)
+	var rarity_text: String = "PRZEKLĘTA" if card.cursed else UiKit.RARITY_NAMES[card.rarity]
+	if card.is_evolution:
+		rarity_text = "EWOLUCJA!"
+	var rarity := UiKit.label(rarity_text, 26, frame, 6)
 	rarity.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(rarity)
 	var glyph := UiKit.label(card.glyph, 110, card.color, 12)
@@ -117,6 +129,12 @@ func _build_card(card: UpgradeData) -> Control:
 	name_label.custom_minimum_size = Vector2(CARD_SIZE.x - 60, 0)
 	v.add_child(name_label)
 	var lvl_text: String = "NOWA" if level == 1 else "Poz. %d/%d" % [level, card.max_level]
+	if card.is_evolution:
+		var names: PackedStringArray = []
+		for req: String in card.requires:
+			var r: UpgradeData = pool.find(StringName(req))
+			names.append(r.display_name if r else req)
+		lvl_text = " + ".join(names)
 	var lvl := UiKit.label(lvl_text, 28, UiKit.GOLD if level == 1 else Color(0.7, 0.9, 1.0), 6)
 	lvl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(lvl)
@@ -129,6 +147,7 @@ func _build_card(card: UpgradeData) -> Control:
 	pick.pressed.connect(func() -> void: _choose(card, p))
 	v.add_child(pick)
 	p.set_meta(&"legendary", card.rarity == UpgradeData.Rarity.LEGENDARY)
+	p.set_meta(&"evolution", card.is_evolution)
 	return p
 
 
@@ -136,7 +155,9 @@ func _choose(card: UpgradeData, node: Control) -> void:
 	if _locked:
 		return
 	_locked = true
-	AudioManager.play(&"pick")
+	AudioManager.play(&"victory" if card.is_evolution else &"pick")
+	if card.is_evolution:
+		GameState.discover_evolution(card.id)
 	var tween: Tween = node.create_tween()
 	tween.tween_property(node, "scale", Vector2.ONE * 1.12, 0.1)
 	tween.tween_property(node, "scale", Vector2.ONE, 0.1)
@@ -146,5 +167,7 @@ func _choose(card: UpgradeData, node: Control) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	for c: Control in _cards:
-		if c.get_meta(&"legendary", false):
+		if c.get_meta(&"evolution", false):
+			c.modulate = Color.from_hsv(fmod(_t * 0.5, 1.0), 0.35, 1.3)
+		elif c.get_meta(&"legendary", false):
 			c.modulate = Color(1.0, 1.0, 1.0).lerp(Color(1.4, 1.2, 0.6), 0.5 + 0.5 * sin(_t * 6.0))

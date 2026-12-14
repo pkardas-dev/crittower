@@ -5,6 +5,17 @@ extends GutTest
 const RUN_SCENE: PackedScene = preload("res://scenes/run/run.tscn")
 
 var _scene: RunScene
+var _saved_profile: Dictionary
+
+
+func before_all() -> void:
+	# Runs pay into the profile; keep the player's real profile untouched.
+	_saved_profile = GameState.profile.to_dict()
+
+
+func after_all() -> void:
+	GameState.profile = Profile.from_dict(_saved_profile)
+	GameState.save_profile()
 
 
 func before_each() -> void:
@@ -29,10 +40,50 @@ func _wait(seconds: float) -> void:
 
 
 func _kill_all() -> void:
-	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
-		var e: Enemy = node as Enemy
-		if e.is_alive():
-			e.debug_kill()
+	# Splitting elites leave copies behind: sweep until nothing is alive.
+	for sweep: int in range(6):
+		var any: bool = false
+		for node: Node in get_tree().get_nodes_in_group(&"enemies"):
+			var e: Enemy = node as Enemy
+			if e.is_alive():
+				e.debug_kill()
+				any = true
+		if not any:
+			return
+		await wait_physics_frames(2)
+
+
+func _find_child_of(type: Script) -> Node:
+	for child: Node in _scene.get_children():
+		if is_instance_of(child, type) and not child.is_queued_for_deletion():
+			return child
+	return null
+
+
+## After the card pick: choose a door (cycling through what is offered so a
+## full run visits treasure, shrine, shop and elites) and finish its event.
+func _pass_door(floor_number: int) -> void:
+	await _wait(0.2)
+	var doors: DoorScreen = _find_child_of(DoorScreen) as DoorScreen
+	if doors == null:
+		return
+	var d: int = doors.doors[floor_number % doors.doors.size()]
+	_doors_seen.append(d)
+	doors.door_chosen.emit(d)
+	await _wait(0.3)
+	var chest: CardPickScreen = _find_card_screen()
+	if chest:
+		chest._choose(chest._offer[0], chest._cards[0])
+	var shrine: ShrineScreen = _find_child_of(ShrineScreen) as ShrineScreen
+	if shrine:
+		shrine.closed.emit()
+	var shop: ShopScreen = _find_child_of(ShopScreen) as ShopScreen
+	if shop:
+		shop.closed.emit()
+	await _wait(0.4)
+
+
+var _doors_seen: Array[int] = []
 
 
 func _find_card_screen() -> CardPickScreen:
@@ -58,7 +109,7 @@ func test_full_run_floor_1_to_10() -> void:
 	for floor_number: int in range(1, biome.floor_count + 1):
 		assert_eq(_scene.run.floor_number, floor_number)
 		assert_not_null(_scene.layout)
-		_kill_all()
+		await _kill_all()
 		await wait_physics_frames(2)
 		if floor_number == biome.boss_floor:
 			break
@@ -75,7 +126,7 @@ func test_full_run_floor_1_to_10() -> void:
 		assert_true(get_tree().paused)
 		assert_eq(screen._offer.size(), 3)
 		screen._choose(screen._offer[0], screen._cards[0])
-		await _wait(0.4)
+		await _pass_door(floor_number)
 		assert_false(get_tree().paused)
 	assert_eq(_scene.run.card_order.size() > 0, true)
 	assert_true(_scene.run.kills > 0)
@@ -86,6 +137,9 @@ func test_full_run_floor_1_to_10() -> void:
 	if summary:
 		assert_true(summary.victory)
 	assert_false(SaveManager.has_run(), "finished run is cleared")
+	assert_false(_doors_seen.is_empty(), "door choice offered between floors")
+	if summary:
+		assert_true(int(summary.rewards.get("xp", 0)) > 0, "a run pays account XP")
 
 
 func test_resume_restarts_same_floor() -> void:
@@ -116,8 +170,10 @@ func test_death_shows_defeat_summary() -> void:
 	_scene = RUN_SCENE.instantiate() as RunScene
 	get_tree().root.add_child(_scene)
 	await wait_physics_frames(2)
+	var runs_before: int = GameState.profile.runs
 	_scene.player.take_damage(1.0e9, _scene.player.global_position)
 	await _wait(2.0)
+	assert_eq(GameState.profile.runs, runs_before + 1, "a lost run is recorded in the profile")
 	var summary: RunSummaryScreen = _find_summary()
 	assert_not_null(summary)
 	if summary:

@@ -58,7 +58,8 @@ func test_cards_apply_to_stats() -> void:
 	var stats: StatBlock = run.build_stats(knight, _pool)
 	# 12 * (1 + 0.30) * 2.0
 	assert_almost_eq(stats.get_value(Stats.DAMAGE), 12.0 * 1.3 * 2.0, 0.001)
-	assert_almost_eq(stats.get_value(Stats.MAX_HP), knight.max_hp * 0.5, 0.001)
+	# Knight passive: +20% max HP; Glass Cannon halves it.
+	assert_almost_eq(stats.get_value(Stats.MAX_HP), knight.max_hp * 1.2 * 0.5, 0.001)
 
 
 func test_special_values() -> void:

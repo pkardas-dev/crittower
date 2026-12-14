@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bloodlust"
+display_name = "Bloodlust"
+description = "Ataki leczą 1% HP, ×2 kradzież życia, ×1,5 obrażeń"
+rarity = 3
+cursed = false
+max_level = 1
+glyph = "✪"
+color = Color(0.9, 0.1, 0.2, 1)
+classes = PackedStringArray()
+is_evolution = true
+requires = PackedStringArray("vampiric_touch", "blood_pact")
+stat_names = PackedStringArray("damage")
+stat_kinds = PackedInt32Array(2)
+stat_values = PackedFloat32Array(1.5)
+special = &"bloodlust"
+special_values = PackedFloat32Array(1.0)

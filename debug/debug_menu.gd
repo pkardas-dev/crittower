@@ -78,6 +78,7 @@ func _ready() -> void:
 		grid.add_child(_button("Piętro 5 (mini-boss)", func() -> void: room.call(&"debug_goto_floor", 5)))
 		grid.add_child(_button("Piętro 10 (boss)", func() -> void: room.call(&"debug_goto_floor", 10)))
 		grid.add_child(_button("Losowa karta", func() -> void: room.call(&"debug_random_card")))
+		grid.add_child(_button("God build", func() -> void: room.call(&"debug_god_build")))
 		grid.add_child(_button("Pełny ULT", func() -> void: (room.get("player") as Player).add_ult_charge(1.0)))
 
 	_feel_panel = FeelPanel.new()

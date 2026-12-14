@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"phoenix_volley"
+display_name = "Phoenix Volley"
+description = "Płonące pociski; zabici wrogowie odradzają się jako feniksy"
+rarity = 3
+cursed = false
+max_level = 1
+glyph = "✪"
+color = Color(1.0, 0.5, 0.1, 1)
+classes = PackedStringArray("ranger", "mage")
+is_evolution = true
+requires = PackedStringArray("fire_enchant", "multishot")
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"phoenix_volley"
+special_values = PackedFloat32Array(1.0)

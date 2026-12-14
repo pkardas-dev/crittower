@@ -42,3 +42,4 @@ summon_count = 2
 teleport_interval = 0.0
 weak_point_height = 60.0
 intro_zoom = 1.2
+lore = "Władca jaskiń. Szarżuje, rzuca bombami, a przy połowie życia wpada w szał."

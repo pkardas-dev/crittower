@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"piercing"
+display_name = "Piercing"
+description = "Pociski przebijają {v} wrogów"
+rarity = 1
+cursed = false
+max_level = 4
+glyph = "➹"
+color = Color(0.8, 0.9, 1.0, 1)
+classes = PackedStringArray("ranger", "mage")
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray("pierce")
+stat_kinds = PackedInt32Array(0)
+stat_values = PackedFloat32Array(1.0)
+special = &""
+special_values = PackedFloat32Array()

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"alpha_pack"
+display_name = "Alpha Pack"
+description = "Wataha 3 duchowych wilków"
+rarity = 3
+cursed = false
+max_level = 1
+glyph = "✪"
+color = Color(0.6, 0.85, 1.0, 1)
+classes = PackedStringArray()
+is_evolution = true
+requires = PackedStringArray("spirit_wolf", "soul_harvest")
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"alpha_pack"
+special_values = PackedFloat32Array(1.0)

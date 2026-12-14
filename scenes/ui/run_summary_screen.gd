@@ -8,6 +8,8 @@ signal to_menu
 var run: RunState
 var pool: UpgradePool
 var victory: bool = false
+## From RunRewards.compute (empty in tests that skip it).
+var rewards: Dictionary = {}
 
 
 func _ready() -> void:
@@ -23,7 +25,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.custom_minimum_size = Vector2(960, 0)
-	box.position = Vector2(-480, -820)
+	box.position = Vector2(-480, -900)
 	box.add_theme_constant_override(&"separation", 26)
 	root.add_child(box)
 
@@ -42,7 +44,7 @@ func _ready() -> void:
 	var hit_caption := UiKit.label("NAJWIĘKSZE TRAFIENIE", 34, Color(0.85, 0.85, 0.9))
 	hit_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hit_box.add_child(hit_caption)
-	var hit := UiKit.label(NumberFormatter.format(run.biggest_hit), 120, UiKit.tier_color(run.biggest_hit_tier), 16)
+	var hit := UiKit.label(NumberFormatter.format(run.biggest_hit), 100, UiKit.tier_color(run.biggest_hit_tier), 16)
 	hit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hit_box.add_child(hit)
 	if run.biggest_hit_tier > 0:
@@ -79,10 +81,29 @@ func _ready() -> void:
 	if run.card_order.is_empty():
 		build.add_child(UiKit.label("—", 30))
 
+	if not rewards.is_empty():
+		var reward_panel := UiKit.panel(Color(0.1, 0.12, 0.1, 0.95), UiKit.GOLD, 20)
+		box.add_child(reward_panel)
+		var rv := VBoxContainer.new()
+		reward_panel.add_child(rv)
+		var parts: PackedStringArray = ["+%d XP" % int(rewards["xp"])]
+		for c: String in ["gold", "soul_shards", "ore", "essence"]:
+			if int(rewards.get(c, 0)) > 0:
+				parts.append("%s %d" % [Profile.CURRENCY_GLYPHS[c], int(rewards[c])])
+		var line := UiKit.label("Nagrody:  " + "   ".join(parts), 34, UiKit.GOLD, 6)
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		rv.add_child(line)
+		var loot: Array = rewards.get("items", [])
+		for i: int in range(mini(loot.size(), 4)):
+			var item: Dictionary = loot[i]
+			rv.add_child(UiKit.label("%s %s" % [ItemGenerator.glyph(item, GameState.items), ItemGenerator.display_name(item, GameState.items)], 30, GameState.items.rarity_colors[int(item["rarity"])], 6))
+		if loot.size() > 4:
+			rv.add_child(UiKit.label("…i %d więcej" % (loot.size() - 4), 28, Color(0.85, 0.85, 0.9), 4))
+
 	var again := UiKit.button("GRAJ PONOWNIE", Vector2(960, 170), 64, Color(0.2, 0.6, 0.3))
 	again.pressed.connect(func() -> void: play_again.emit())
 	box.add_child(again)
-	var menu := UiKit.button("Menu", Vector2(960, 100), 40, Color(0.3, 0.3, 0.4))
+	var menu := UiKit.button("Obóz", Vector2(960, 100), 40, Color(0.3, 0.3, 0.4))
 	menu.pressed.connect(func() -> void: to_menu.emit())
 	box.add_child(menu)
 	AudioManager.play(&"victory" if victory else &"defeat")

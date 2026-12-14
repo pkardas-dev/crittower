@@ -32,6 +32,11 @@ func _build() -> void:
 	add_shape(_sword, rect_points(Vector2(0, -10), Vector2(30, 8)), Color(0.85, 0.7, 0.25), 4.0)
 	add_shape(_sword, PackedVector2Array([Vector2(-6, -14), Vector2(6, -14), Vector2(6, -70), Vector2(0, -82), Vector2(-6, -70)]), Color(0.9, 0.93, 1.0))
 	_sword.rotation = deg_to_rad(20)
+	_build_shared()
+
+
+## Slash arc and ultimate ring, shared by every hero visual.
+func _build_shared() -> void:
 	# Slash arc (hidden until a swing)
 	_arc = Polygon2D.new()
 	var outer := PackedVector2Array()
@@ -60,12 +65,12 @@ func _build() -> void:
 	add_child(_ring)
 
 
-func set_whirl(on: bool) -> void:
+func set_whirl(on: bool, radius: float = -1.0) -> void:
 	_whirl = on
 	_ring.visible = on
-	_ring.scale = Vector2.ONE * GameState.config.whirlwind_radius
+	_ring.scale = Vector2.ONE * (radius if radius > 0.0 else GameState.config.whirlwind_radius)
 	if not on:
-		_sword.rotation = deg_to_rad(20)
+		_sword.rotation = deg_to_rad(20) if get_script() == KnightVisual else 0.0
 
 
 ## reach in pixels: the slash arc is scaled to cover the attack range.

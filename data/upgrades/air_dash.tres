@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_dash"
+display_name = "Air Dash"
+description = "Skok w powietrzu bez zapasu skoków = zryw w bok"
+rarity = 1
+cursed = false
+max_level = 1
+glyph = "⇶"
+color = Color(0.6, 0.9, 1.0, 1)
+classes = PackedStringArray()
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"air_dash"
+special_values = PackedFloat32Array(1.0)

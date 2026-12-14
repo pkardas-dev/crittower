@@ -61,7 +61,15 @@ Uruchomienie runu od razu na wybranym piętrze albo z ekranem kart:
 ```powershell
 & "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . res://scenes/run/run.tscn -- --dev-cards
 ```
-W grze przycisk **DEBUG** ma też: następne piętro, piętro 5 / 10, losowa karta, pełny ULT.
+Inne flagi runu: `--dev-class=ranger` (lub `mage`), `--dev-doors` (ekran drzwi), `--dev-god` (God build), `--dev-godhit` (razem z `--dev-floor=10 --dev-god`: trafienie w głowę Goblin Kinga po 1,5 s).
+
+Obóz z przykładowym, bogatym profilem (tylko w pamięci, nic nie zapisuje) i od razu otwartym ekranem:
+```powershell
+& "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --path . -- --dev-rich --dev-panel=inventory
+```
+Ekrany: `classes`, `talents`, `inventory`, `forge`, `bestiary`, `evolutions`.
+
+W grze przycisk **DEBUG** ma też: następne piętro, piętro 5 / 10, losowa karta, God build, pełny ULT. W Obozie (debug) jest przycisk „+waluty, +XP”.
 
 ## 4. Testy (GUT)
 

@@ -40,3 +40,20 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Śmierć bossa:** hitstop 0,25 s + spowolnienie 0,6 s przez `Engine.time_scale` (wyjątek od lokalnego hitstopu, bo to moment całej sceny).
 - **2026-12-14 — Ultimate Knighta = Whirlwind** (3 s wirowania z obrażeniami co 0,15 s w promieniu 280 px), ładowany trafieniami; krytyki ładują mocniej.
 
+
+## Etapy 3 i 4
+
+- **2026-12-14 — Etapy 3 i 4 zrobione razem** na prośbę Pawła, z jednym wspólnym raportem.
+- **2026-12-14 — Ground Slam bez gestu:** uderzenie odpala się samo przy lądowaniu z dużej wysokości (brak przeciągnięcia w dół, żeby nie mylić z ruchem).
+- **2026-12-14 — Air Dash** to tapnięcie skoku w powietrzu, gdy nie ma już podwójnego skoku.
+- **2026-12-14 — Skarb, Kapliczka i Sklep to wydarzenia między piętrami;** po nich zawsze jest zwykła walka. Drzwi nie pojawiają się przed piętrem mini-bossa i bossa.
+- **2026-12-14 — Gotowa ewolucja zawsze zajmuje pierwsze miejsce w wyborze** (spec: „gwarantowane w następnym wyborze”).
+- **2026-12-14 — OVERCRIT ponad GODLIKE:** każde pełne 100% szansy na krytyka powyżej limitu tierów mnoży jeszcze raz przez krok tieru. Razem z Critical Mass (+0,5 do kroku) daje drogę do miliona. Build „God build” w debug: ~1,2M na głowie Goblin Kinga.
+- **2026-12-14 — Bossy dostają 25% siły statusów** (żeby mróz i porażenie nie blokowały bossa).
+- **2026-12-14 — Nazwy kart i ewolucji po angielsku** jak dotąd; teksty, talenty, przedmioty po polsku.
+- **2026-12-14 — Profil osobno od runu:** `user://profile.json`, wersja zapisu 2 wspólna dla obu plików; migracja w `SaveManager.migrate`.
+- **2026-12-14 — Przegrany run też płaci:** XP, odłamki dusz za piętra, ruda, przedmiot co 3 piętra. Symulacja 10 przegranych runów w teście pilnuje, żeby postać wyraźnie rosła.
+- **2026-12-14 — Talenty:** 9 węzłów na gałąź (8 zwykłych po 3 poziomy + keystone), koszt w odłamkach dusz rośnie z poziomem; keystone daje kartę na start runu. Spec mówił o ~10 węzłach.
+- **2026-12-14 — Przedmioty to słowniki w profilu** (baza, rzadkość, poziom, afiksy, zestaw, unikat), dane w `data/meta/items.tres`. Afiksy mogą dodawać efekty kart (np. podpalenie), sumowane z kartami.
+- **2026-12-14 — Odblokowania jak w spec:** ekwipunek i bestiariusz od razu, kuźnia od poz. 3, talenty od poz. 5. Krzywa XP ustawiona tak, że poziom 5 przychodzi po ok. 8–10 słabych runach; do tego czasu odłamki dusz się zbierają. Liczby w `data/meta/meta.tres`.
+- **2026-12-14 — Klejnoty (gems)** są w profilu, ale jeszcze nic nie kosztują; sklep i monetyzacja w późniejszych etapach.

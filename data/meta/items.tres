@@ -1,0 +1,306 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3]
+
+[ext_resource type="Script" path="res://systems/meta/item_catalog.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rarity_names = PackedStringArray("Zwykły", "Niepospolity", "Rzadki", "Epicki", "Legendarny", "Mityczny")
+rarity_colors = PackedColorArray(0.75, 0.78, 0.82, 1, 0.4, 0.85, 0.4, 1, 0.3, 0.6, 1, 1, 0.7, 0.35, 1, 1, 1, 0.75, 0.15, 1, 1, 0.3, 0.35, 1)
+affix_counts = PackedInt32Array(0, 1, 2, 3, 4, 5)
+rarity_mults = PackedFloat32Array(1, 1.15, 1.35, 1.6, 1.9, 2.3)
+bases = Array[Dictionary]([{
+"id": "sword",
+"slot": "weapon",
+"name": "Miecz",
+"glyph": "⚔",
+"stat": "damage",
+"kind": 0,
+"value": 3.0
+}, {
+"id": "axe",
+"slot": "weapon",
+"name": "Topór",
+"glyph": "⚒",
+"stat": "damage",
+"kind": 1,
+"value": 0.08
+}, {
+"id": "helm",
+"slot": "helmet",
+"name": "Hełm",
+"glyph": "⛑",
+"stat": "max_hp",
+"kind": 0,
+"value": 12.0
+}, {
+"id": "hood",
+"slot": "helmet",
+"name": "Kaptur",
+"glyph": "☗",
+"stat": "armor",
+"kind": 0,
+"value": 6.0
+}, {
+"id": "plate",
+"slot": "armor",
+"name": "Napierśnik",
+"glyph": "⛨",
+"stat": "max_hp",
+"kind": 0,
+"value": 20.0
+}, {
+"id": "robe",
+"slot": "armor",
+"name": "Szata",
+"glyph": "♜",
+"stat": "max_hp",
+"kind": 1,
+"value": 0.08
+}, {
+"id": "boots",
+"slot": "boots",
+"name": "Buty",
+"glyph": "⚲",
+"stat": "move_speed",
+"kind": 1,
+"value": 0.04
+}, {
+"id": "greaves",
+"slot": "boots",
+"name": "Nagolenniki",
+"glyph": "⚳",
+"stat": "armor",
+"kind": 0,
+"value": 8.0
+}, {
+"id": "ring",
+"slot": "ring",
+"name": "Pierścień",
+"glyph": "◯",
+"stat": "crit_chance",
+"kind": 0,
+"value": 0.03
+}, {
+"id": "band",
+"slot": "ring",
+"name": "Obrączka",
+"glyph": "◎",
+"stat": "gold_gain",
+"kind": 1,
+"value": 0.08
+}, {
+"id": "amulet",
+"slot": "amulet",
+"name": "Amulet",
+"glyph": "❖",
+"stat": "crit_damage",
+"kind": 0,
+"value": 0.12
+}, {
+"id": "talisman",
+"slot": "amulet",
+"name": "Talizman",
+"glyph": "✵",
+"stat": "attack_speed",
+"kind": 1,
+"value": 0.05
+}])
+affixes = Array[Dictionary]([{
+"id": "dmg_pct",
+"stat": "damage",
+"kind": 1,
+"min": 0.04,
+"max": 0.08
+}, {
+"id": "as_pct",
+"stat": "attack_speed",
+"kind": 1,
+"min": 0.03,
+"max": 0.06
+}, {
+"id": "crit_c",
+"stat": "crit_chance",
+"kind": 0,
+"min": 0.02,
+"max": 0.04
+}, {
+"id": "crit_d",
+"stat": "crit_damage",
+"kind": 0,
+"min": 0.08,
+"max": 0.15
+}, {
+"id": "hp_flat",
+"stat": "max_hp",
+"kind": 0,
+"min": 8.0,
+"max": 16.0
+}, {
+"id": "armor_flat",
+"stat": "armor",
+"kind": 0,
+"min": 4.0,
+"max": 8.0
+}, {
+"id": "move_pct",
+"stat": "move_speed",
+"kind": 1,
+"min": 0.02,
+"max": 0.05
+}, {
+"id": "leech",
+"stat": "lifesteal",
+"kind": 0,
+"min": 0.005,
+"max": 0.01
+}, {
+"id": "area_pct",
+"stat": "area",
+"kind": 1,
+"min": 0.04,
+"max": 0.08
+}, {
+"id": "gold_pct",
+"stat": "gold_gain",
+"kind": 1,
+"min": 0.06,
+"max": 0.12
+}, {
+"id": "luck_flat",
+"stat": "luck",
+"kind": 0,
+"min": 0.1,
+"max": 0.25
+}, {
+"id": "fire_sp",
+"stat": "fire",
+"kind": 3,
+"min": 6.0,
+"max": 12.0
+}, {
+"id": "frost_sp",
+"stat": "frost",
+"kind": 3,
+"min": 4.0,
+"max": 8.0
+}, {
+"id": "storm_sp",
+"stat": "storm",
+"kind": 3,
+"min": 5.0,
+"max": 10.0
+}, {
+"id": "dodge_sp",
+"stat": "dodge",
+"kind": 3,
+"min": 2.0,
+"max": 5.0
+}, {
+"id": "thorns_sp",
+"stat": "thorns",
+"kind": 3,
+"min": 20.0,
+"max": 40.0
+}])
+sets = Array[Dictionary]([{
+"id": "dragon",
+"name": "Zbroja Smoka",
+"color": "#ff8a30",
+"slots": ["weapon", "helmet", "armor", "boots"],
+"bonus2": [{
+"stat": "damage",
+"kind": 1,
+"value": 0.15
+}],
+"bonus4": [{
+"stat": "crit_chance",
+"kind": 0,
+"value": 0.2
+}, {
+"stat": "fire",
+"kind": 3,
+"value": 30.0
+}],
+"text2": "+15% obrażeń",
+"text4": "+20% szansy na krytyka, ataki podpalają (30%)"
+}, {
+"id": "shadow",
+"name": "Strój Cienia",
+"color": "#b070ff",
+"slots": ["helmet", "armor", "boots", "ring"],
+"bonus2": [{
+"stat": "move_speed",
+"kind": 1,
+"value": 0.1
+}, {
+"stat": "dodge",
+"kind": 3,
+"value": 8.0
+}],
+"bonus4": [{
+"stat": "attack_speed",
+"kind": 1,
+"value": 0.3
+}, {
+"stat": "echo",
+"kind": 3,
+"value": 20.0
+}],
+"text2": "+10% prędkości ruchu, 8% uniku",
+"text4": "+30% szybkości ataku, Echo 20%"
+}])
+uniques = Array[Dictionary]([{
+"id": "echo_blade",
+"name": "Ostrze Echa",
+"slot": "weapon",
+"base": "sword",
+"stat": "echo",
+"kind": 3,
+"value": 25.0,
+"text": "Echo: 25% szansy na powtórzenie ataku"
+}, {
+"id": "phoenix_ring",
+"name": "Pierścień Feniksa",
+"slot": "ring",
+"base": "ring",
+"stat": "second_wind",
+"kind": 3,
+"value": 1.0,
+"text": "Raz na run wstajesz z 30% HP"
+}, {
+"id": "storm_amulet",
+"name": "Amulet Burzy",
+"slot": "amulet",
+"base": "amulet",
+"stat": "storm",
+"kind": 3,
+"value": 25.0,
+"text": "25% szansy na porażenie"
+}, {
+"id": "wind_boots",
+"name": "Buty Wiatru",
+"slot": "boots",
+"base": "boots",
+"stat": "double_jump",
+"kind": 3,
+"value": 1.0,
+"text": "Podwójny skok"
+}, {
+"id": "crown_crits",
+"name": "Korona Krytyków",
+"slot": "helmet",
+"base": "helm",
+"stat": "crit_step",
+"kind": 0,
+"value": 0.5,
+"text": "+0,5 do mnożnika tierów krytyka"
+}, {
+"id": "dragon_heart",
+"name": "Serce Smoka",
+"slot": "armor",
+"base": "plate",
+"stat": "crit_explosion",
+"kind": 3,
+"value": 60.0,
+"text": "Krytyki wybuchają za 60%"
+}])

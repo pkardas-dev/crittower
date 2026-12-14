@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fairy"
+display_name = "Fairy"
+description = "Wróżka leczy {s} HP co 3 s"
+rarity = 1
+cursed = false
+max_level = 5
+glyph = "✿"
+color = Color(0.6, 1.0, 0.6, 1)
+classes = PackedStringArray()
+is_evolution = false
+requires = PackedStringArray()
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"fairy"
+special_values = PackedFloat32Array(2.0, 3.0, 4.0, 6.0, 8.0)

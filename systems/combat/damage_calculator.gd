@@ -14,12 +14,18 @@ static func compute(
 		is_weak_point: bool = false,
 		weapon_mult: float = 1.0,
 		element_mult: float = 1.0,
-		vs_type_mult: float = 1.0) -> DamageResult:
+		vs_type_mult: float = 1.0,
+		min_tier: int = 0) -> DamageResult:
 	var result := DamageResult.new()
 	result.is_weak_point = is_weak_point
-	result.tier = roll_tier(attacker.get_value(Stats.CRIT_CHANCE), crit.max_tier, rng, is_weak_point)
+	var chance: float = attacker.get_value(Stats.CRIT_CHANCE)
+	result.tier = maxi(roll_tier(chance, crit.max_tier, rng, is_weak_point), mini(min_tier, crit.max_tier))
+	result.overflow = overflow_steps(chance + (1.0 if is_weak_point else 0.0), crit.max_tier)
+	var step: float = crit.tier_step_multiplier + attacker.get_value(Stats.CRIT_STEP)
 	var dmg: float = attacker.get_value(Stats.DAMAGE) * weapon_mult * element_mult * vs_type_mult
-	dmg *= tier_multiplier(result.tier, attacker.get_value(Stats.CRIT_DAMAGE), crit.tier_step_multiplier)
+	dmg *= tier_multiplier(result.tier, attacker.get_value(Stats.CRIT_DAMAGE), step)
+	if result.tier == crit.max_tier:
+		dmg *= pow(step, float(result.overflow))
 	dmg *= 1.0 - armor_reduction(target_armor, crit.armor_constant)
 	result.amount = maxf(dmg, 0.0)
 	return result
@@ -39,6 +45,11 @@ static func roll_tier(crit_chance: float, max_tier: int, rng: RandomNumberGenera
 	if is_weak_point:
 		tier = maxi(tier, 1)
 	return clampi(tier, 0, max_tier)
+
+
+## Full 100%s of crit chance above what the highest tier needs.
+static func overflow_steps(crit_chance: float, max_tier: int) -> int:
+	return maxi(int(floor(crit_chance)) - max_tier, 0)
 
 
 static func tier_multiplier(tier: int, crit_damage: float, step: float) -> float:

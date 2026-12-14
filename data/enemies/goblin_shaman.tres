@@ -42,3 +42,4 @@ summon_count = 2
 teleport_interval = 3.5
 weak_point_height = 40.0
 intro_zoom = 1.15
+lore = "Mini-boss piątego piętra. Teleportuje się, gdy robi się gorąco, i woła kuzynów na pomoc."

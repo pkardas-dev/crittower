@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusConfig" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/status_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tick_interval = 0.5
+burn_max_stacks = 10
+burn_duration = 3.0
+burn_dps_ratio = 0.12
+freeze_stacks_to_freeze = 100
+freeze_duration = 1.5
+freeze_slow_per_stack = 0.006
+freeze_max_slow = 0.6
+freeze_stack_decay = 8.0
+shock_jumps = 2
+shock_range = 320.0
+shock_damage_ratio = 0.5
+shock_stun = 0.35
+poison_duration = 4.0
+poison_dps_ratio = 0.05
+bleed_duration = 4.0
+bleed_ratio_per_100px = 0.08
+bleed_max_stacks = 10
+curse_duration = 5.0
+curse_damage_taken = 0.15
+curse_max_stacks = 5
