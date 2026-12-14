@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://data/classes/knight.tres" id="2"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1")
+class_data = ExtResource("2")

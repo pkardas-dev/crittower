@@ -5,3 +5,12 @@
 [resource]
 script = ExtResource("1_cfg")
 target_fps = 60
+player_iframes = 0.6
+player_hit_knockback = Vector2(500, -650)
+overkill_ratio = 3.0
+enemy_respawn_delay = 2.0
+coin_value = 1
+enemy_projectile_lifetime = 3.0
+enemy_projectile_radius = 18.0
+knockback_speed = 380.0
+knockback_tier_bonus = 0.35

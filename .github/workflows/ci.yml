@@ -58,8 +58,12 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path . --import
 
-      - name: Run GUT tests
-        run: ~/godot/godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gexit
+      - name: Run GUT tests (GDScript warnings treated as errors)
+        run: |
+          cp tools/strict_warnings.cfg override.cfg
+          ~/godot/godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gexit 2>&1 | tee gut.log
+          ! grep -E "SCRIPT ERROR|Parse Error" gut.log
+          rm override.cfg
 
       - name: Create throwaway debug keystore
         run: |

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/enemy_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_warrior"
+display_name = "Goblin Warrior"
+visual_scene = ExtResource("2")
+behaviour = 1
+body_size = Vector2(72, 90)
+body_color = Color(0.4, 0.72, 0.3, 1)
+max_hp = 60.0
+armor = 0.0
+move_speed = 170.0
+contact_damage = 10.0
+poise = 0.5
+gravity = 4000.0
+coin_drop = 5
+shoot_interval = 2.4
+shoot_range = 950.0
+telegraph_time = 0.65
+projectile_speed = 720.0
+projectile_damage = 8.0

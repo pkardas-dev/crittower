@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/class_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/knight_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"knight"
+display_name = "Knight"
+visual_scene = ExtResource("2")
+max_hp = 100.0
+damage = 12.0
+attack_speed = 2.2
+crit_chance = 0.1
+crit_damage = 2.0
+move_speed = 620.0
+jump_power = 1750.0
+armor = 0.0
+knockback = 1.0
+area = 1.0
+gravity = 4200.0
+max_fall_speed = 2200.0
+ground_accel = 6000.0
+ground_decel = 8000.0
+air_accel = 4000.0
+body_size = Vector2(64, 110)
+attack_range = 230.0
+attack_half_height = 90.0
+attack_back_reach = 30.0

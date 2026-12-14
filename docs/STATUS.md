@@ -1,19 +1,20 @@
 # Status projektu
 
-**Aktualny etap:** 0 — Fundament (zaakceptowany przez Pawła 2026-12-14)
-**Wersja:** 0.0.1
+**Aktualny etap:** 1 — Rdzeń „feel" (zakończony, czeka na ocenę Pawła)
+**Wersja:** 0.1.0
 **Silnik:** Godot 4.8 stable, renderer Compatibility, GDScript z typowaniem
 
-## Etap 0 — kryteria
+## Etap 1 — kryteria
 | Kryterium | Stan |
 |---|---|
-| Struktura projektu wg §11, autoloady (szkielety) | ✅ |
-| Rozdzielczość 1080×1920, pion, canvas_items/expand | ✅ (test GUT) |
-| Preset eksportu Android (debug) | ✅ APK zbudowany lokalnie |
-| `docs/BUILD.md` | ✅ |
-| GUT skonfigurowany, testy przechodzą | ✅ 6/6 |
-| CI buduje APK | ✅ zielone (GitHub Actions, artefakt crit-tower-debug-apk) |
-| APK działa w pionie | ✅ emulator Android + okno PC; test na fizycznym telefonie przy Etapie 1 |
+| 60 FPS na telefonie | ⏳ do sprawdzenia na fizycznym telefonie (licznik FPS w rogu ekranu) |
+| Sterowanie jednym kciukiem bez pomyłek skok/ruch | ✅ testy integracyjne dotyku; ⏳ ocena Pawła na telefonie |
+| Crit 350% pokazuje wszystkie tiery z różnymi efektami | ✅ (debug: „Crit" + „Pokaz tierów"; nagranie kontrolne z PC) |
+| „Samo bicie goblinów jest przyjemne" | ⏳ ocena Pawła |
+| Testy GUT | ✅ 36/36, bez ostrzeżeń GDScript |
+
+## Etap 0
+Zaakceptowany 2026-12-14.
 
 ## Następny krok
-Etap 1 — Rdzeń „feel" (po akceptacji Etapu 0).
+Ocena Etapu 1 przez Pawła → ewentualne poprawki „feel" → Etap 2 (vertical slice runu).

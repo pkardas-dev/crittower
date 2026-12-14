@@ -42,13 +42,16 @@ Bez kabla: skopiuj `build\crit-tower-debug.apk` na telefon (Dysk Google, e-mail 
 Emulator na PC to x86_64, więc ma osobny preset **Android Emulator** (plik `build/crit-tower-emulator.apk`).
 ```powershell
 & "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64_console.exe" --headless --path . --export-debug "Android Emulator" build/crit-tower-emulator.apk
-& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Medium_Phone
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Medium_Phone_API_37.0
 & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r build\crit-tower-emulator.apk
 ```
 Gra pojawi się na liście aplikacji emulatora jako „CRIT TOWER". FPS w emulatorze nie odzwierciedla wydajności telefonu.
 
 ## 3b. Na komputerze, bez Androida
 Otwórz projekt w Godocie i naciśnij **F5**. Okno ma format pionowy 540×960, a kliknięcia myszą działają jak dotyk.
+
+## 3c. Sterowanie na PC
+A/D lub strzałki = ruch, Spacja/W = skok (przytrzymanie = wyżej), kliknięcie myszą = dotyk. Przycisk **DEBUG** w prawym górnym rogu.
 
 ## 4. Testy (GUT)
 

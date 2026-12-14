@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="FeelConfig" format=3]
+
+[ext_resource type="Script" path="res://systems/fx/feel_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hitstop_ms_by_tier = PackedFloat32Array(0, 40, 70, 110, 150)
+hitstop_kill_ms = 60.0
+trauma_by_tier = PackedFloat32Array(0.08, 0.22, 0.38, 0.6, 0.85)
+trauma_player_hit = 0.45
+trauma_kill = 0.2
+trauma_decay_per_sec = 1.6
+shake_max_offset_px = 42.0
+shake_max_rotation_deg = 1.5
+shake_noise_speed = 60.0
+number_font_size = 64
+number_crit_scale = 1.6
+number_tier_scale_step = 0.15
+number_x_jitter_px = 20.0
+number_rise_px = 60.0
+number_pop_time = 0.12
+number_pop_scale = 1.3
+number_hold_time = 0.5
+number_fade_time = 0.25
+number_group_window = 0.3
+flash_time = 0.06
+squash_amount = 0.22
+squash_time = 0.14
+screen_flash_alpha_by_tier = PackedFloat32Array(0, 0, 0, 0.3, 0.4)
+death_launch_speed = 520.0
+death_launch_up = 900.0
+death_spin_deg = 720.0
+death_gravity = 2600.0
+dissolve_time = 0.6
+overkill_launch_mult = 2.0
+coin_burst_speed = 650.0
+coin_gravity = 2400.0
+coin_magnet_delay = 0.35
+coin_magnet_accel = 9000.0
+coin_max_speed = 2600.0
+coin_pickup_radius = 50.0
+coin_ding_pitch_step = 0.06
+coin_ding_pitch_max = 2.0
+coin_streak_reset = 0.8
+vibrate_ms_by_tier = PackedInt32Array(0, 0, 25, 40, 60)
+vibrate_player_hit_ms = 90

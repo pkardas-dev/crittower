@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CritConfig" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/crit_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_tier = 4
+tier_step_multiplier = 1.5
+armor_constant = 100.0
+tier_names = PackedStringArray("", "CRIT!", "MEGA CRIT!!", "ULTRA CRIT!!!", "GODLIKE!!!!")
+tier_colors = PackedColorArray(1, 1, 1, 1, 1, 0.88, 0.2, 1, 1, 0.55, 0.1, 1, 0.95, 0.2, 0.75, 1, 1, 1, 1, 1)

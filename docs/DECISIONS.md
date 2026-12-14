@@ -12,3 +12,18 @@ Format: data — decyzja — uzasadnienie.
 - **2026-12-14 — Dane balansu:** globalne wartości w `data/balance.tres` (typ `GameConfig`), reszta w typowanych zasobach w `data/*`.
 - **2026-12-14 — CI: GitHub Actions** z oficjalnym buildem Godota (Linux) i JDK 17; klucz debug generowany w każdym przebiegu.
 - **2026-12-14 — Okno na PC 540×960** (override tylko dla okna edytora/desktopu), żeby podgląd pionowy mieścił się na monitorze; rozdzielczość bazowa pozostaje 1080×1920.
+
+## Etap 1
+
+- **2026-12-14 — Skok rozpoznawany przy puszczeniu palca.** Ten sam palec może zacząć ruch albo skok, więc tap (< 180 ms, < 15 px) wykrywamy przy oderwaniu; wysokość skoku rośnie z czasem dotyku (od `min_jump_strength` do 100% przy 180 ms). Opóźnienie skoku = długość tapnięcia (zwykle 60–120 ms). Drugi palec i klawiatura działają tak samo. Jeśli opóźnienie będzie przeszkadzać, alternatywa: skok natychmiast przy dotyku w górnej części ekranu.
+- **2026-12-14 — Atak także w powietrzu**, gdy gracz nie steruje w poziomie (prędkość pozioma ≈ 0 przez 0,08 s). Ułatwia walkę z łucznikami na platformach.
+- **2026-12-14 — Crit 350% pokazuje tylko ULTRA i GODLIKE** (zgodnie z regułą OVERCRIT: każde pełne 100% gwarantuje tier). Żeby zobaczyć wszystkie tiery, menu debug ma przełącznik crit 50/150/250/350% i przycisk „Pokaz tierów" (CRIT → MEGA → ULTRA → GODLIKE po kolei).
+- **2026-12-14 — Słaby punkt** = +100% szansy na krytyka i minimum CRIT (zaimplementowane w `DamageCalculator`, użyte od bossów).
+- **2026-12-14 — Hitstop lokalny:** zamraża tylko atakującego i trafionych wrogów (każda jednostka ma własny licznik). UI, liczby, kamera i pociski działają dalej. Bez `Engine.time_scale`.
+- **2026-12-14 — Grafika z kształtów (Polygon2D + grube kontury Line2D)** jako placeholder; każda jednostka ma podscenę `Visual` (`KnightVisual`, `GoblinVisual` dziedziczą `UnitVisual`), więc wymiana na sprite'y/cutout nie rusza logiki. Ostateczny wybór stylu (cutout vs paczka CC0) przed Etapem 5.
+- **2026-12-14 — Dźwięki generowane w kodzie** (`SfxSynth`, styl sfxr) przy starcie gry — zero zewnętrznych plików na tym etapie.
+- **2026-12-14 — Czcionka liczb:** systemowa, najgrubsza dostępna (`SystemFont`, waga 900: Arial Black / Roboto Black). Docelowa czcionka CC0 w Etapie 7.
+- **2026-12-14 — Wrogowie w pokoju testowym odradzają się** po 2 s (wartość w `balance.tres`), żeby można było bić bez końca.
+- **2026-12-14 — Gracz i wrogowie nie zderzają się fizycznie** (przenikają się); obrażenia kontaktowe liczone z nakładania prostokątów.
+- **2026-12-14 — Dodatkowy autoload niepotrzebny:** stan sesji i uchwyty do danych trzyma `GameState` (`config`, `crit`, `feel`, `controls`, `run_rng`, `fx_rng`).
+- **2026-12-14 — CI: ostrzeżenia GDScript jako błędy** (`tools/strict_warnings.cfg` kopiowany do `override.cfg` tylko w CI).

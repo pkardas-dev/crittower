@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/enemy_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_archer"
+display_name = "Goblin Archer"
+visual_scene = ExtResource("2")
+behaviour = 2
+body_size = Vector2(66, 86)
+body_color = Color(0.32, 0.62, 0.5, 1)
+max_hp = 40.0
+armor = 0.0
+move_speed = 0.0
+contact_damage = 0.0
+poise = 0.3
+gravity = 4000.0
+coin_drop = 6
+shoot_interval = 2.4
+shoot_range = 950.0
+telegraph_time = 0.65
+projectile_speed = 720.0
+projectile_damage = 8.0
