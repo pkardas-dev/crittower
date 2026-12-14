@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"overcharge"
+display_name = "Overcharge"
+description = "+{v}% szansy na krytyka (OVERCRIT!)"
+rarity = 3
+cursed = false
+max_level = 3
+glyph = "⚡"
+color = Color(1.0, 0.6, 0.1, 1)
+stat_names = PackedStringArray("crit_chance")
+stat_kinds = PackedInt32Array(0)
+stat_values = PackedFloat32Array(0.5)
+special = &""
+special_values = PackedFloat32Array()

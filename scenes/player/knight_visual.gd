@@ -7,6 +7,8 @@ const SWING_TIME: float = 0.16
 var _sword: Node2D
 var _arc: Polygon2D
 var _swing_left: float = 0.0
+var _whirl: bool = false
+var _ring: Polygon2D
 
 
 func _build() -> void:
@@ -44,6 +46,26 @@ func _build() -> void:
 	_arc.color = Color(1, 1, 1, 0.75)
 	_arc.visible = false
 	flip.add_child(_arc)
+	# Whirlwind ring (ultimate)
+	_ring = Polygon2D.new()
+	var ring_outer: PackedVector2Array = circle_points(Vector2.ZERO, 1.0, 32)
+	var ring_inner: PackedVector2Array = circle_points(Vector2.ZERO, 0.8, 32)
+	ring_inner.reverse()
+	ring_outer.append(ring_outer[0])
+	ring_inner.insert(0, ring_inner[ring_inner.size() - 1])
+	ring_outer.append_array(ring_inner)
+	_ring.polygon = ring_outer
+	_ring.color = Color(1, 1, 1, 0.45)
+	_ring.visible = false
+	add_child(_ring)
+
+
+func set_whirl(on: bool) -> void:
+	_whirl = on
+	_ring.visible = on
+	_ring.scale = Vector2.ONE * GameState.config.whirlwind_radius
+	if not on:
+		_sword.rotation = deg_to_rad(20)
 
 
 ## reach in pixels: the slash arc is scaled to cover the attack range.
@@ -56,6 +78,11 @@ func play_attack(reach: float) -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if _whirl:
+		_sword.rotation += delta * 30.0
+		_ring.rotation -= delta * 12.0
+		_ring.modulate.a = 0.6 + 0.4 * sin(Time.get_ticks_msec() * 0.02)
+		return
 	if _swing_left > 0.0:
 		_swing_left = maxf(_swing_left - delta, 0.0)
 		var t: float = 1.0 - _swing_left / SWING_TIME

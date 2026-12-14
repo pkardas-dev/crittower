@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/biome_data.gd" id="1"]
+[ext_resource type="Script" path="res://systems/combat/enemy_data.gd" id="ed"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/start.tscn" id="start"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/arena_miniboss.tscn" id="am"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/arena_boss.tscn" id="ab"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_warrior.tres" id="w"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_archer.tres" id="a"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_bomber.tres" id="b"]
+[ext_resource type="Resource" path="res://data/enemies/cave_bat.tres" id="bat"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_shaman.tres" id="sh"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_king.tres" id="k"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_01.tscn" id="c1"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_02.tscn" id="c2"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_03.tscn" id="c3"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_04.tscn" id="c4"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_05.tscn" id="c5"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_06.tscn" id="c6"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_07.tscn" id="c7"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_08.tscn" id="c8"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_09.tscn" id="c9"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_10.tscn" id="c10"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_11.tscn" id="c11"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_12.tscn" id="c12"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_13.tscn" id="c13"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_14.tscn" id="c14"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/goblin_caves/chunk_15.tscn" id="c15"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_caves"
+display_name = "Goblin Caves"
+floor_count = 10
+hp_multiplier = 1.0
+damage_multiplier = 1.0
+start_chunk = ExtResource("start")
+exit_chunk = ExtResource("exit")
+chunks = Array[PackedScene]([ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4"), ExtResource("c5"), ExtResource("c6"), ExtResource("c7"), ExtResource("c8"), ExtResource("c9"), ExtResource("c10"), ExtResource("c11"), ExtResource("c12"), ExtResource("c13"), ExtResource("c14"), ExtResource("c15")])
+chunks_per_floor = PackedInt32Array(2, 2, 3, 3, 3, 3, 4, 4, 4, 4)
+chunk_height = 660.0
+trap_chance = 0.45
+ground_enemies = Array[ExtResource("ed")]([ExtResource("w"), ExtResource("a"), ExtResource("b")])
+ground_weights = PackedFloat32Array(5, 3, 2)
+air_enemies = Array[ExtResource("ed")]([ExtResource("bat")])
+air_weights = PackedFloat32Array(1)
+enemies_base = 4.0
+enemies_per_floor = 0.7
+air_enemy_chance = 0.25
+miniboss_floor = 5
+miniboss = ExtResource("sh")
+miniboss_arena = ExtResource("am")
+boss_floor = 10
+boss = ExtResource("k")
+boss_arena = ExtResource("ab")
+bg_top = Color(0.1, 0.08, 0.16, 1)
+bg_bottom = Color(0.2, 0.13, 0.12, 1)
+platform_color = Color(0.36, 0.3, 0.27, 1)
+music_hint = "goblin_caves"

@@ -52,6 +52,8 @@ func _ready() -> void:
 	add_child(hud)
 	player.bind_controls(hud.touch_controls)
 	hud.bind_player(player)
+	hud.ultimate_pressed.connect(func() -> void: player.activate_ultimate())
+	hud.set_floor("Pokój testowy")
 
 	for spawn: Node in $Spawns.get_children():
 		var marker: EnemySpawn = spawn as EnemySpawn

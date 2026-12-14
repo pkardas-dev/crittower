@@ -2,7 +2,7 @@ class_name EnemyData
 extends Resource
 ## An enemy type. Behaviour is chosen by `behaviour`; numbers are all here.
 
-enum Behaviour { STAND, WALK, SHOOT }
+enum Behaviour { STAND, WALK, SHOOT, BOMB, FLY, BOSS }
 
 @export var id: StringName
 @export var display_name: String
@@ -27,3 +27,12 @@ enum Behaviour { STAND, WALK, SHOOT }
 @export var telegraph_time: float
 @export var projectile_speed: float
 @export var projectile_damage: float
+
+@export_group("Bombs / flying")
+## Gravity applied to this enemy's projectiles (bombs arc).
+@export var projectile_gravity: float
+## Explosion radius; 0 = plain projectile.
+@export var explode_radius: float
+@export var fuse_time: float
+## Flying enemies bob up and down by this many pixels.
+@export var hover_amplitude: float

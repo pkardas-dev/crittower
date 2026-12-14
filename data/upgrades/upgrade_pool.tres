@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UpgradePool" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_pool.gd" id="1"]
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="card_script"]
+[ext_resource type="Resource" path="res://data/upgrades/sharpened_blade.tres" id="2"]
+[ext_resource type="Resource" path="res://data/upgrades/swift_strikes.tres" id="3"]
+[ext_resource type="Resource" path="res://data/upgrades/eagle_eye.tres" id="4"]
+[ext_resource type="Resource" path="res://data/upgrades/brutality.tres" id="5"]
+[ext_resource type="Resource" path="res://data/upgrades/iron_skin.tres" id="6"]
+[ext_resource type="Resource" path="res://data/upgrades/vampiric_touch.tres" id="7"]
+[ext_resource type="Resource" path="res://data/upgrades/fleet_foot.tres" id="8"]
+[ext_resource type="Resource" path="res://data/upgrades/wide_swing.tres" id="9"]
+[ext_resource type="Resource" path="res://data/upgrades/gold_rush.tres" id="10"]
+[ext_resource type="Resource" path="res://data/upgrades/double_jump.tres" id="11"]
+[ext_resource type="Resource" path="res://data/upgrades/echo.tres" id="12"]
+[ext_resource type="Resource" path="res://data/upgrades/crit_heal.tres" id="13"]
+[ext_resource type="Resource" path="res://data/upgrades/soul_harvest.tres" id="14"]
+[ext_resource type="Resource" path="res://data/upgrades/divine_shield.tres" id="15"]
+[ext_resource type="Resource" path="res://data/upgrades/overcharge.tres" id="16"]
+[ext_resource type="Resource" path="res://data/upgrades/glass_cannon.tres" id="17"]
+
+[resource]
+script = ExtResource("1")
+cards = Array[ExtResource("card_script")]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17")])
+rarity_weights = PackedFloat32Array(60, 28, 10, 2)
+luck_shift = 0.15
+cards_per_offer = 3

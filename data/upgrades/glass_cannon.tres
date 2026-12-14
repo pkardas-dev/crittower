@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glass_cannon"
+display_name = "Glass Cannon"
+description = "×2 obrażeń, ale −50% maks. HP"
+rarity = 3
+cursed = true
+max_level = 1
+glyph = "☄"
+color = Color(0.7, 0.2, 0.9, 1)
+stat_names = PackedStringArray("damage","max_hp")
+stat_kinds = PackedInt32Array(2,2)
+stat_values = PackedFloat32Array(2.0,0.5)
+special = &""
+special_values = PackedFloat32Array()

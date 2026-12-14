@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/enemy_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_visual.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_bomber"
+display_name = "Goblin Bomber"
+visual_scene = ExtResource("2")
+behaviour = 3
+body_size = Vector2(70, 86)
+body_color = Color(0.5, 0.68, 0.25, 1)
+max_hp = 45.0
+armor = 0.0
+move_speed = 0.0
+contact_damage = 0.0
+poise = 0.4
+gravity = 4000.0
+coin_drop = 7
+shoot_interval = 2.8
+shoot_range = 850
+telegraph_time = 0.7
+projectile_speed = 800
+projectile_damage = 14
+projectile_gravity = 1800
+explode_radius = 150
+fuse_time = 1.6
+hover_amplitude = 0

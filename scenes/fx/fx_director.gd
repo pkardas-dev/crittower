@@ -14,6 +14,7 @@ func _ready() -> void:
 	EventBus.hit_landed.connect(_on_hit_landed)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
 	EventBus.player_damaged.connect(_on_player_damaged)
+	EventBus.explosion.connect(_on_explosion)
 
 
 func _on_hit_landed(target: Node2D, result: DamageResult, pos: Vector2) -> void:
@@ -57,3 +58,13 @@ func _on_player_damaged(amount: float, pos: Vector2) -> void:
 	AudioManager.play(&"hurt")
 	screen_flash.flash(Color(0.9, 0.1, 0.1), 0.15, 0.2)
 	Settings.vibrate(feel.vibrate_player_hit_ms)
+
+
+## radius 0 = shake only (e.g. a boss landing).
+func _on_explosion(pos: Vector2, radius: float) -> void:
+	camera.add_trauma(GameState.feel.trauma_kill)
+	if radius <= 0.0:
+		return
+	AudioManager.play(&"boom")
+	particles.burst(pos, Color(1.0, 0.55, 0.15), 1.5 + radius / 150.0)
+	Settings.vibrate(GameState.feel.vibrate_player_hit_ms)

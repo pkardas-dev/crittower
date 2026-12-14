@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_skin"
+display_name = "Iron Skin"
+description = "+{v} maks. HP i +5 pancerza na poziom"
+rarity = 0
+cursed = false
+max_level = 5
+glyph = "⛨"
+color = Color(0.6, 0.65, 0.75, 1)
+stat_names = PackedStringArray("max_hp","armor")
+stat_kinds = PackedInt32Array(0,0)
+stat_values = PackedFloat32Array(20.0,5.0)
+special = &""
+special_values = PackedFloat32Array()

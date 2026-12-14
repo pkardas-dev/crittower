@@ -12,4 +12,11 @@ signal enemy_killed(enemy: Node2D, pos: Vector2, overkill: bool, coins: int)
 signal player_damaged(amount: float, pos: Vector2)
 signal player_died
 signal gold_changed(total: int)
+signal explosion(pos: Vector2, radius: float)
+signal boss_spawned(boss: Node2D, title: String)
+signal boss_health_changed(ratio: float)
+signal boss_phase_changed(phase: int, title: String)
+signal boss_defeated(boss: Node2D)
+signal ultimate_changed(charge: float)
+signal floor_cleared
 @warning_ignore_restore("unused_signal")

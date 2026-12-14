@@ -6,7 +6,8 @@ extends CanvasLayer
 const CRIT_PRESETS: PackedFloat32Array = [-1.0, 0.5, 1.5, 2.5, 3.5]
 const DAMAGE_PRESETS: PackedFloat32Array = [1.0, 1000.0, 1000000.0, 1.0e12]
 
-var room: TestRoom
+## TestRoom or RunScene: both offer `player` and `debug_spawn`.
+var room: Node
 var _stats_label: Label
 var _panel: PanelContainer
 var _feel_panel: FeelPanel
@@ -62,14 +63,22 @@ func _ready() -> void:
 	grid.add_child(_button(_crit_text(), _cycle_crit))
 	grid.add_child(_button(_damage_text(), _cycle_damage))
 	grid.add_child(_button("Pokaz tierów", _start_showcase))
-	grid.add_child(_button("+ Manekin", func() -> void: room.debug_spawn(&"goblin_dummy")))
-	grid.add_child(_button("+ Goblin", func() -> void: room.debug_spawn(&"goblin_warrior")))
-	grid.add_child(_button("+ Łucznik", func() -> void: room.debug_spawn(&"goblin_archer")))
+	grid.add_child(_button("+ Manekin", func() -> void: room.call(&"debug_spawn", &"goblin_dummy")))
+	grid.add_child(_button("+ Goblin", func() -> void: room.call(&"debug_spawn", &"goblin_warrior")))
+	grid.add_child(_button("+ Łucznik", func() -> void: room.call(&"debug_spawn", &"goblin_archer")))
 	grid.add_child(_button("Zabij wszystkich", room_kill_all))
 	grid.add_child(_button("+1000 złota", func() -> void: GameState.add_gold(1000)))
 	grid.add_child(_button(_density_text(), _cycle_density))
 	grid.add_child(_button(_shake_text(), _cycle_shake))
 	grid.add_child(_button("Feel Panel", _toggle_feel))
+	if room.has_method(&"debug_goto_floor"):
+		grid.add_child(_button("+ Bombowiec", func() -> void: room.call(&"debug_spawn", &"goblin_bomber")))
+		grid.add_child(_button("+ Nietoperz", func() -> void: room.call(&"debug_spawn", &"cave_bat")))
+		grid.add_child(_button("Następne piętro", func() -> void: room.call(&"debug_goto_floor", int(GameState.current_run.floor_number) + 1)))
+		grid.add_child(_button("Piętro 5 (mini-boss)", func() -> void: room.call(&"debug_goto_floor", 5)))
+		grid.add_child(_button("Piętro 10 (boss)", func() -> void: room.call(&"debug_goto_floor", 10)))
+		grid.add_child(_button("Losowa karta", func() -> void: room.call(&"debug_random_card")))
+		grid.add_child(_button("Pełny ULT", func() -> void: (room.get("player") as Player).add_ult_charge(1.0)))
 
 	_feel_panel = FeelPanel.new()
 	_feel_panel.position = Vector2(40, top + 120)
@@ -93,7 +102,7 @@ func _process(delta: float) -> void:
 	if _showcase_tier > 0:
 		_showcase_timer -= delta
 		if _showcase_timer <= 0.0:
-			room.player.debug_forced_hit(_showcase_tier)
+			(room.get("player") as Player).debug_forced_hit(_showcase_tier)
 			_showcase_tier = _showcase_tier + 1 if _showcase_tier < GameState.crit.max_tier else 0
 			_showcase_timer = 0.6
 

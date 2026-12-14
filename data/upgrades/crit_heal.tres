@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://systems/run/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crit_heal"
+display_name = "Crit Heal"
+description = "Każdy krytyk leczy {s} HP"
+rarity = 1
+cursed = false
+max_level = 5
+glyph = "✚"
+color = Color(0.4, 1.0, 0.5, 1)
+stat_names = PackedStringArray()
+stat_kinds = PackedInt32Array()
+stat_values = PackedFloat32Array()
+special = &"crit_heal"
+special_values = PackedFloat32Array(1,2,3,4,6)

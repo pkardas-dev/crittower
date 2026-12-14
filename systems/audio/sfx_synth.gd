@@ -86,4 +86,26 @@ static func build_bank() -> Dictionary[StringName, AudioStreamWAV]:
 	bank[&"shoot"] = to_stream(tone(Wave.TRIANGLE, 900.0, 300.0, 0.12, 0.35))
 	bank[&"telegraph"] = to_stream(tone(Wave.SINE, 500.0, 900.0, 0.2, 0.2))
 	bank[&"overkill"] = to_stream(mix(tone(Wave.SAW, 90.0, 30.0, 0.4, 0.5), tone(Wave.NOISE, 900.0, 100.0, 0.4, 0.4)))
+	bank[&"boom"] = to_stream(mix(tone(Wave.NOISE, 900.0, 60.0, 0.5, 0.55), tone(Wave.SAW, 80.0, 30.0, 0.45, 0.45)))
+	bank[&"roar"] = to_stream(mix(tone(Wave.SAW, 120.0, 70.0, 0.8, 0.45, 0.05), tone(Wave.NOISE, 600.0, 200.0, 0.7, 0.3, 0.05)))
+	bank[&"card_flip"] = to_stream(tone(Wave.NOISE, 5000.0, 1500.0, 0.07, 0.2, 0.005))
+	bank[&"pick"] = to_stream(mix(tone(Wave.SQUARE, 660.0, 660.0, 0.08, 0.22, 0.002, 0.4), tone(Wave.SQUARE, 990.0, 990.0, 0.14, 0.22, 0.002, 0.4), 0.07))
+	var legendary := tone(Wave.SINE, 1046.5, 1046.5, 0.5, 0.2, 0.01)
+	var chord: PackedFloat32Array = [523.25, 659.25, 783.99, 1046.5, 1318.5]
+	for n: int in range(chord.size()):
+		legendary = mix(legendary, tone(Wave.TRIANGLE, chord[n], chord[n], 0.4, 0.22, 0.005), 0.06 * n)
+	bank[&"legendary"] = to_stream(legendary)
+	bank[&"portal"] = to_stream(mix(tone(Wave.SINE, 300.0, 1200.0, 0.5, 0.3, 0.02), tone(Wave.TRIANGLE, 600.0, 1800.0, 0.4, 0.15, 0.02), 0.1))
+	var victory := PackedFloat32Array()
+	var fanfare: PackedFloat32Array = [523.25, 659.25, 783.99, 1046.5]
+	for n: int in range(fanfare.size()):
+		var note := tone(Wave.SQUARE, fanfare[n], fanfare[n], 0.18 if n < 3 else 0.6, 0.22, 0.003, 0.3)
+		victory = note if victory.is_empty() else mix(victory, note, 0.16 * n)
+	bank[&"victory"] = to_stream(victory)
+	var defeat := PackedFloat32Array()
+	var dirge: PackedFloat32Array = [392.0, 349.23, 311.13, 261.63]
+	for n: int in range(dirge.size()):
+		var note := tone(Wave.TRIANGLE, dirge[n], dirge[n] * (0.9 if n == 3 else 1.0), 0.25 if n < 3 else 0.7, 0.3, 0.005)
+		defeat = note if defeat.is_empty() else mix(defeat, note, 0.22 * n)
+	bank[&"defeat"] = to_stream(defeat)
 	return bank

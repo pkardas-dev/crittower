@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://systems/combat/boss_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_visual.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/goblin_warrior.tres" id="3"]
+[resource]
+script = ExtResource("1")
+id = &"goblin_king"
+display_name = "Goblin King"
+visual_scene = ExtResource("2")
+behaviour = 5
+body_size = Vector2(170, 200)
+body_color = Color(0.38, 0.66, 0.28, 1)
+max_hp = 160.0
+armor = 0.0
+move_speed = 0.0
+contact_damage = 18.0
+poise = 8.0
+gravity = 4000.0
+coin_drop = 60
+shoot_interval = 2.0
+shoot_range = 2000
+telegraph_time = 0.75
+projectile_speed = 820
+projectile_damage = 14
+projectile_gravity = 1800
+explode_radius = 170
+fuse_time = 1.4
+hover_amplitude = 0
+title = "GOBLIN KING"
+phase_thresholds = PackedFloat32Array(0.5)
+phase_speed_mult = PackedFloat32Array(1.0, 1.45)
+phase_cooldown_mult = PackedFloat32Array(1.0, 0.6)
+attack_cooldown = 1.8
+charge_speed = 900.0
+charge_time = 1.1
+bomb_count = 3
+volley_count = 0
+volley_spread_deg = 0.0
+summon = ExtResource("3")
+summon_count = 2
+teleport_interval = 0.0
+weak_point_height = 60.0
+intro_zoom = 1.2

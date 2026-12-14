@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/rooms/platform.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/rooms/crumbling_platform.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/rooms/chunk_marker.gd" id="3"]
+
+[node name="ArenaBoss" type="Node2D"]
+
+[node name="P0" type="StaticBody2D" parent="."]
+position = Vector2(540, 1940)
+script = ExtResource("1")
+size = Vector2(1080, 80)
+one_way = false
+
+[node name="P1" type="StaticBody2D" parent="."]
+position = Vector2(200, 1680)
+script = ExtResource("1")
+size = Vector2(320, 30)
+one_way = true
+
+[node name="P2" type="StaticBody2D" parent="."]
+position = Vector2(880, 1680)
+script = ExtResource("1")
+size = Vector2(320, 30)
+one_way = true
+
+[node name="P3" type="StaticBody2D" parent="."]
+position = Vector2(540, 1460)
+script = ExtResource("1")
+size = Vector2(380, 30)
+one_way = true
+
+[node name="P4" type="StaticBody2D" parent="."]
+position = Vector2(180, 1240)
+script = ExtResource("1")
+size = Vector2(300, 30)
+one_way = true
+
+[node name="P5" type="StaticBody2D" parent="."]
+position = Vector2(900, 1240)
+script = ExtResource("1")
+size = Vector2(300, 30)
+one_way = true
+
+[node name="M0" type="Marker2D" parent="."]
+position = Vector2(150, 1880)
+script = ExtResource("3")
+kind = 3
+width = 0
+
+[node name="M1" type="Marker2D" parent="."]
+position = Vector2(760, 1800)
+script = ExtResource("3")
+kind = 5
+width = 0
+
+[node name="M2" type="Marker2D" parent="."]
+position = Vector2(540, 1445)
+script = ExtResource("3")
+kind = 4
+width = 0

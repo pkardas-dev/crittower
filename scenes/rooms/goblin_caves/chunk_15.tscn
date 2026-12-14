@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/rooms/platform.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/rooms/crumbling_platform.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/rooms/chunk_marker.gd" id="3"]
+
+[node name="Chunk15" type="Node2D"]
+
+[node name="P0" type="StaticBody2D" parent="."]
+position = Vector2(130, 550)
+script = ExtResource("1")
+size = Vector2(240, 30)
+one_way = true
+
+[node name="P1" type="StaticBody2D" parent="."]
+position = Vector2(540, 550)
+script = ExtResource("1")
+size = Vector2(300, 30)
+one_way = true
+
+[node name="P2" type="StaticBody2D" parent="."]
+position = Vector2(950, 550)
+script = ExtResource("1")
+size = Vector2(240, 30)
+one_way = true
+
+[node name="P3" type="StaticBody2D" parent="."]
+position = Vector2(330, 330)
+script = ExtResource("2")
+size = Vector2(260, 30)
+one_way = true
+
+[node name="P4" type="StaticBody2D" parent="."]
+position = Vector2(750, 330)
+script = ExtResource("1")
+size = Vector2(260, 30)
+one_way = true
+
+[node name="P5" type="StaticBody2D" parent="."]
+position = Vector2(540, 110)
+script = ExtResource("1")
+size = Vector2(520, 30)
+one_way = true
+
+[node name="M0" type="Marker2D" parent="."]
+position = Vector2(130, 485)
+script = ExtResource("3")
+kind = 0
+width = 0
+
+[node name="M1" type="Marker2D" parent="."]
+position = Vector2(540, 485)
+script = ExtResource("3")
+kind = 0
+width = 0
+
+[node name="M2" type="Marker2D" parent="."]
+position = Vector2(600.0, 535)
+script = ExtResource("3")
+kind = 2
+width = 120
+
+[node name="M3" type="Marker2D" parent="."]
+position = Vector2(950, 485)
+script = ExtResource("3")
+kind = 0
+width = 0
+
+[node name="M4" type="Marker2D" parent="."]
+position = Vector2(750, 265)
+script = ExtResource("3")
+kind = 0
+width = 0
+
+[node name="M5" type="Marker2D" parent="."]
+position = Vector2(540, 45)
+script = ExtResource("3")
+kind = 0
+width = 0
+
+[node name="M6" type="Marker2D" parent="."]
+position = Vector2(540, 330)
+script = ExtResource("3")
+kind = 1
+width = 0

@@ -17,6 +17,15 @@ var controls: ControlsConfig
 var run_rng := RandomNumberGenerator.new()
 var fx_rng := RandomNumberGenerator.new()
 var run_gold: int = 0
+var gold_multiplier: float = 1.0
+var _gold_fraction: float = 0.0
+## The run being played (null in the test room). Set by the menu.
+var current_run: RunState
+var upgrade_pool: UpgradePool
+var biome: BiomeData
+
+const UPGRADE_POOL_PATH: String = "res://data/upgrades/upgrade_pool.tres"
+const START_BIOME_PATH: String = "res://data/biomes/goblin_caves.tres"
 
 ## Debug overrides (only used in debug builds).
 var debug_god_mode: bool = false
@@ -30,6 +39,8 @@ func _ready() -> void:
 	crit = load(CRIT_PATH) as CritConfig
 	feel = load(FEEL_PATH) as FeelConfig
 	controls = load(CONTROLS_PATH) as ControlsConfig
+	upgrade_pool = load(UPGRADE_POOL_PATH) as UpgradePool
+	biome = load(START_BIOME_PATH) as BiomeData
 	fx_rng.randomize()
 	start_run(randi())
 
@@ -39,9 +50,45 @@ func start_run(run_seed: int) -> void:
 	run_gold = 0
 
 
+## Creates a fresh run (new seed). The menu then switches to the run scene.
+func new_run() -> RunState:
+	var run := RunState.new()
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	run.run_seed = rng.randi()
+	run.free_rerolls = config.free_rerolls_per_run
+	run_rng.seed = run.run_seed
+	run.rng_state = run_rng.state
+	current_run = run
+	run_gold = 0
+	return run
+
+
+func resume_run(run: RunState) -> void:
+	current_run = run
+	run_rng.seed = run.run_seed
+	run_rng.state = run.rng_state
+	run_gold = run.gold
+
+
 func add_gold(amount: int) -> void:
-	run_gold += amount
+	_gold_fraction += float(amount) * gold_multiplier
+	var whole: int = int(_gold_fraction)
+	_gold_fraction -= float(whole)
+	run_gold += whole
+	if current_run:
+		current_run.gold = run_gold
 	EventBus.gold_changed.emit(run_gold)
+
+
+func spend_gold(amount: int) -> bool:
+	if run_gold < amount:
+		return false
+	run_gold -= amount
+	if current_run:
+		current_run.gold = run_gold
+	EventBus.gold_changed.emit(run_gold)
+	return true
 
 
 func _notification(what: int) -> void:

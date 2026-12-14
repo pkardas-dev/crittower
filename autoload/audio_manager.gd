@@ -13,6 +13,8 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	# Card screens pause the tree; UI sounds must still play.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.randomize()
 	_bank = SfxSynth.build_bank()
 	for i: int in range(POOL_SIZE):
